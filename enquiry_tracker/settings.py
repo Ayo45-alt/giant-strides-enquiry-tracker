@@ -133,23 +133,12 @@ if IS_PRODUCTION and DEBUG:
     )
 
 
-'''ALLOWED_HOSTS = env_list(
-    "DJANGO_ALLOWED_HOSTS",
-    default=[] if IS_PRODUCTION else [
-        "127.0.0.1",
-        "localhost",
-    ],
-)'''
-
-if IS_PRODUCTION and not ALLOWED_HOSTS:
-    raise ValueError(
-        "DJANGO_ALLOWED_HOSTS must be configured in production."
-    )
-
 if IS_PRODUCTION:
-    print("PRODUCTION HOST CONFIG:", repr(ALLOWED_HOSTS))
-
-
+    print("PRODUCTION DIAGNOSTIC:")
+    print("APP_ENVIRONMENT:", repr(APP_ENVIRONMENT))
+    print("DJANGO_ALLOWED_HOSTS:", repr(os.getenv("DJANGO_ALLOWED_HOSTS")))
+    print("DJANGO ALLOWED_HOSTS:", repr(ALLOWED_HOSTS))
+    print("CSRF TRUSTED ORIGINS:", repr(CSRF_TRUSTED_ORIGINS))
 
 # HTTPS / Reverse proxy configuration.
 SECURE_PROXY_SSL_HEADER = (
