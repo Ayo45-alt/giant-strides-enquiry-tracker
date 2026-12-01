@@ -1,15 +1,9 @@
 
-# recruitment/signals.py
-
 import logging
-from datetime import timedelta
 
 from django.db import transaction
 from django.db.models.signals import post_save
 from django.dispatch import receiver
-from django.utils import timezone
-
-from django_q.tasks import schedule
 
 from tracker.models import StageChange
 
@@ -18,8 +12,6 @@ from .services import dispatch_ad_to_groups
 
 
 logger = logging.getLogger(__name__)
-
-REMINDER_DELAY_HOURS = 12
 
 
 def dispatch_job_ad_after_commit(job_ad_id):
@@ -93,8 +85,7 @@ def dispatch_job_ad_after_commit(job_ad_id):
     if job_ad.status != "sent":
         logger.error(
             "Dispatch reported success for JobAd %s, "
-            "but its database status is %s. "
-            "No reminder will be scheduled.",
+            "but its database status is %s.",
             job_ad_id,
             job_ad.status,
         )
@@ -105,29 +96,6 @@ def dispatch_job_ad_after_commit(job_ad_id):
         job_ad_id,
         summary.get("required_successful_channels", []),
     )
-
-    # Schedule the 12-hour reminder only after confirmed dispatch.
-    try:
-        schedule(
-            "recruitment.services.check_and_resend_unfilled_ad",
-            job_ad_id,
-            schedule_type="O",
-            next_run=timezone.now() + timedelta(
-                hours=REMINDER_DELAY_HOURS
-            ),
-        )
-
-        logger.info(
-            "Scheduled recruitment reminder for JobAd %s in %s hours.",
-            job_ad_id,
-            REMINDER_DELAY_HOURS,
-        )
-
-    except Exception:
-        logger.exception(
-            "Could not schedule reminder for JobAd %s.",
-            job_ad_id,
-        )
 
 
 @receiver(
@@ -148,6 +116,10 @@ def trigger_ad_on_assessment_booked(
     Only newly created JobAds trigger automatic dispatch.
     Existing advertisements are never automatically broadcast again.
     """
+
+    # Django fixture imports must not trigger business logic.
+    if kwargs.get("raw", False):
+        return
 
     if not created:
         return
