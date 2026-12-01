@@ -16,6 +16,7 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
+from urllib.parse import urlparse, parse_qs, unquote
 
 
 # ============================================================
@@ -82,6 +83,32 @@ IS_PRODUCTION = APP_ENVIRONMENT == "production"
 
 DEBUG = env_bool("DJANGO_DEBUG", not IS_PRODUCTION)
 
+ALLOWED_HOSTS = env_list(
+    "DJANGO_ALLOWED_HOSTS",
+    default=[] if IS_PRODUCTION else [
+        "127.0.0.1",
+        "localhost",
+    ],
+)
+
+CSRF_TRUSTED_ORIGINS = env_list(
+    "DJANGO_CSRF_TRUSTED_ORIGINS",
+    default=[] if IS_PRODUCTION else [
+        "http://127.0.0.1:8000",
+        "http://localhost:8000",
+    ],
+)
+
+if IS_PRODUCTION and not ALLOWED_HOSTS:
+    raise ValueError(
+        "DJANGO_ALLOWED_HOSTS must be configured in production."
+    )
+
+if IS_PRODUCTION and not CSRF_TRUSTED_ORIGINS:
+    raise ValueError(
+        "DJANGO_CSRF_TRUSTED_ORIGINS must be configured in production."
+    )
+
 
 # ============================================================
 # 3. SECURITY CONFIGURATION
@@ -114,28 +141,13 @@ if IS_PRODUCTION and DEBUG:
     ],
 )'''
 
-ALLOWED_HOSTS = [
-    "giant-strides-enquiry-tracker1.vercel.app",
-    ".vercel.app",
-]
-
 if IS_PRODUCTION and not ALLOWED_HOSTS:
     raise ValueError(
         "DJANGO_ALLOWED_HOSTS must be configured in production."
     )
 
 
-ALLOWED_HOSTS = [
-    "giant-strides-enquiry-tracker1.vercel.app",
-    ".vercel.app",
-]
 
-CSRF_TRUSTED_ORIGINS = env_list(
-    "DJANGO_CSRF_TRUSTED_ORIGINS",
-    default=[
-        "https://giant-strides-enquiry-tracker1.vercel.app",
-    ],
-)
 
 
 # HTTPS / Reverse proxy configuration.
@@ -247,7 +259,9 @@ if Q_CLUSTER["retry"] <= Q_CLUSTER["timeout"]:
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-
+    
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    
     "django.contrib.sessions.middleware.SessionMiddleware",
 
     "django.middleware.common.CommonMiddleware",
@@ -321,22 +335,58 @@ TEMPLATES = [
         },
     }
 }'''
-DATABASES = {
-    "default": {
-        "ENGINE": os.getenv(
-            "DB_ENGINE",
-            "django.db.backends.postgresql",
-        ),
-        "NAME": os.getenv("DB_NAME"),
-        "USER": os.getenv("DB_USER"),
-        "PASSWORD": os.getenv("DB_PASSWORD"),
-        "HOST": os.getenv("DB_HOST"),
-        "PORT": os.getenv("DB_PORT", "5432"),
-        "OPTIONS": {
-            "sslmode": os.getenv("DB_SSLMODE", "require"),
-        },
+
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+
+if DATABASE_URL:
+    parsed = urlparse(DATABASE_URL)
+    query_params = parse_qs(parsed.query)
+
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": unquote(parsed.path.lstrip("/")),
+            "USER": unquote(parsed.username or ""),
+            "PASSWORD": unquote(parsed.password or ""),
+            "HOST": parsed.hostname,
+            "PORT": str(parsed.port or 5432),
+            "OPTIONS": {
+                "sslmode": query_params.get(
+                    "sslmode",
+                    [os.getenv("DB_SSLMODE", "require")]
+                )[0],
+                **(
+                    {
+                        "channel_binding": query_params["channel_binding"][0]
+                    }
+                    if "channel_binding" in query_params
+                    else {}
+                ),
+            },
+            "CONN_MAX_AGE": 60,
+        }
     }
-}
+
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": os.getenv(
+                "DB_ENGINE",
+                "django.db.backends.sqlite3",
+            ),
+            "NAME": os.getenv(
+                "DB_NAME",
+                BASE_DIR / "db.sqlite3",
+            ),
+            "USER": os.getenv("DB_USER", ""),
+            "PASSWORD": os.getenv("DB_PASSWORD", ""),
+            "HOST": os.getenv("DB_HOST", ""),
+            "PORT": os.getenv("DB_PORT", "5432"),
+            "OPTIONS": {
+                "sslmode": os.getenv("DB_SSLMODE", "require"),
+            } if os.getenv("DB_ENGINE") == "django.db.backends.postgresql" else {},
+        }
+    }
 
 # ============================================================
 # 10. PASSWORD VALIDATION
@@ -643,3 +693,12 @@ if IS_PRODUCTION:
         raise ValueError(
             "HTTPS redirect must be enabled in production."
         )
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
