@@ -146,7 +146,8 @@ if IS_PRODUCTION and not ALLOWED_HOSTS:
         "DJANGO_ALLOWED_HOSTS must be configured in production."
     )
 
-
+if IS_PRODUCTION:
+    print("PRODUCTION HOST CONFIG:", repr(ALLOWED_HOSTS))
 
 
 
