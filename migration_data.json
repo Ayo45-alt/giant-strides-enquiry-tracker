@@ -1,0 +1,4022 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$lW5J0XGMDBZj0DYsURgTFe$+TSTwhgiZD9pvXCVIn2MIYxTtJI9Kwu415adT6RN9I0=",
+    "last_login": "2026-11-26T20:32:23.202Z",
+    "is_superuser": true,
+    "username": "roarinsight",
+    "first_name": "",
+    "last_name": "",
+    "email": "danakinyemie@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-25T17:01:56.042Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 1,
+  "fields": {
+    "parent_name": "Amina Adeyemi",
+    "parent_phone": "+234 803 000 0001",
+    "phone_normalized": "+2348030000001",
+    "parent_email": "family1@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.412Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 2,
+  "fields": {
+    "parent_name": "Chinedu Okafor",
+    "parent_phone": "+234 803 000 0002",
+    "phone_normalized": "+2348030000002",
+    "parent_email": "family2@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.418Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 3,
+  "fields": {
+    "parent_name": "Ngozi Eze",
+    "parent_phone": "+234 803 000 0003",
+    "phone_normalized": "+2348030000003",
+    "parent_email": "family3@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.419Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 4,
+  "fields": {
+    "parent_name": "Tunde Adebayo",
+    "parent_phone": "+233 24 000 0004",
+    "phone_normalized": "+233240000004",
+    "parent_email": "family4@example.test",
+    "country": "Ghana",
+    "created": "2026-11-25T17:15:16.420Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 5,
+  "fields": {
+    "parent_name": "Folake Balogun",
+    "parent_phone": "+234 803 000 0005",
+    "phone_normalized": "+2348030000005",
+    "parent_email": "family5@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.420Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 6,
+  "fields": {
+    "parent_name": "Ibrahim Bello",
+    "parent_phone": "+234 803 000 0006",
+    "phone_normalized": "+2348030000006",
+    "parent_email": "family6@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.421Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 7,
+  "fields": {
+    "parent_name": "Zainab Musa",
+    "parent_phone": "+234 803 000 0007",
+    "phone_normalized": "+2348030000007",
+    "parent_email": "family7@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.421Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 8,
+  "fields": {
+    "parent_name": "Emeka Nwosu",
+    "parent_phone": "+234 803 000 0008",
+    "phone_normalized": "+2348030000008",
+    "parent_email": "family8@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.422Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 9,
+  "fields": {
+    "parent_name": "Kemi Ojo",
+    "parent_phone": "+234 803 000 0009",
+    "phone_normalized": "+2348030000009",
+    "parent_email": "family9@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.422Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 10,
+  "fields": {
+    "parent_name": "Olumide Lawal",
+    "parent_phone": "+234 803 000 0010",
+    "phone_normalized": "+2348030000010",
+    "parent_email": "family10@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.423Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 11,
+  "fields": {
+    "parent_name": "Adaobi Obi",
+    "parent_phone": "+234 803 000 0011",
+    "phone_normalized": "+2348030000011",
+    "parent_email": "family11@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.423Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 12,
+  "fields": {
+    "parent_name": "Babatunde Akinola",
+    "parent_phone": "+234 803 000 0012",
+    "phone_normalized": "+2348030000012",
+    "parent_email": "family12@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.424Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 13,
+  "fields": {
+    "parent_name": "Chisom Umeh",
+    "parent_phone": "+234 803 000 0013",
+    "phone_normalized": "+2348030000013",
+    "parent_email": "family13@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.424Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 14,
+  "fields": {
+    "parent_name": "Halima Sani",
+    "parent_phone": "+234 803 000 0014",
+    "phone_normalized": "+2348030000014",
+    "parent_email": "family14@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.424Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 15,
+  "fields": {
+    "parent_name": "Femi Ogunleye",
+    "parent_phone": "+234 803 000 0015",
+    "phone_normalized": "+2348030000015",
+    "parent_email": "family15@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.425Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 16,
+  "fields": {
+    "parent_name": "Nneka Ibe",
+    "parent_phone": "+234 803 000 0016",
+    "phone_normalized": "+2348030000016",
+    "parent_email": "family16@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.425Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 17,
+  "fields": {
+    "parent_name": "Seyi Aluko",
+    "parent_phone": "+234 803 000 0017",
+    "phone_normalized": "+2348030000017",
+    "parent_email": "family17@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.425Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 18,
+  "fields": {
+    "parent_name": "Fatima Abdullahi",
+    "parent_phone": "+234 803 000 0018",
+    "phone_normalized": "+2348030000018",
+    "parent_email": "family18@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.426Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 19,
+  "fields": {
+    "parent_name": "Obinna Anyanwu",
+    "parent_phone": "+234 803 000 0019",
+    "phone_normalized": "+2348030000019",
+    "parent_email": "family19@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.426Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 20,
+  "fields": {
+    "parent_name": "Tolu Bakare",
+    "parent_phone": "+234 803 000 0020",
+    "phone_normalized": "+2348030000020",
+    "parent_email": "family20@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.426Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 21,
+  "fields": {
+    "parent_name": "Amaka Iwu",
+    "parent_phone": "+1 416 555 0021",
+    "phone_normalized": "+14165550021",
+    "parent_email": "family21@example.test",
+    "country": "Canada",
+    "created": "2026-11-25T17:15:16.427Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 22,
+  "fields": {
+    "parent_name": "Yusuf Danjuma",
+    "parent_phone": "+234 803 000 0022",
+    "phone_normalized": "+2348030000022",
+    "parent_email": "family22@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.427Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 23,
+  "fields": {
+    "parent_name": "Bisi Afolayan",
+    "parent_phone": "+234 803 000 0023",
+    "phone_normalized": "+2348030000023",
+    "parent_email": "family23@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.427Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 24,
+  "fields": {
+    "parent_name": "Uche Nnamdi",
+    "parent_phone": "+234 803 000 0024",
+    "phone_normalized": "+2348030000024",
+    "parent_email": "family24@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.428Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 25,
+  "fields": {
+    "parent_name": "Maryam Garba",
+    "parent_phone": "+44 7700 900025",
+    "phone_normalized": "+447700900025",
+    "parent_email": "family25@example.test",
+    "country": "United Kingdom",
+    "created": "2026-11-25T17:15:16.428Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 26,
+  "fields": {
+    "parent_name": "Kunle Shonibare",
+    "parent_phone": "+234 803 000 0026",
+    "phone_normalized": "+2348030000026",
+    "parent_email": "family26@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.428Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 27,
+  "fields": {
+    "parent_name": "Ifeoma Ekwueme",
+    "parent_phone": "+234 803 000 0027",
+    "phone_normalized": "+2348030000027",
+    "parent_email": "family27@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.429Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 28,
+  "fields": {
+    "parent_name": "Segun Oladipo",
+    "parent_phone": "+234 803 000 0028",
+    "phone_normalized": "+2348030000028",
+    "parent_email": "family28@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.429Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 29,
+  "fields": {
+    "parent_name": "Nana Mensah",
+    "parent_phone": "+234 803 000 0029",
+    "phone_normalized": "+2348030000029",
+    "parent_email": "family29@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.429Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 30,
+  "fields": {
+    "parent_name": "Kwame Boateng",
+    "parent_phone": "+234 803 000 0030",
+    "phone_normalized": "+2348030000030",
+    "parent_email": "family30@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.430Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 31,
+  "fields": {
+    "parent_name": "Grace Williams",
+    "parent_phone": "+234 803 000 0031",
+    "phone_normalized": "+2348030000031",
+    "parent_email": "family31@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.430Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 32,
+  "fields": {
+    "parent_name": "Daniel Campbell",
+    "parent_phone": "+44 7700 900032",
+    "phone_normalized": "+447700900032",
+    "parent_email": "family32@example.test",
+    "country": "United Kingdom",
+    "created": "2026-11-25T17:15:16.430Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 33,
+  "fields": {
+    "parent_name": "Kofi Asare",
+    "parent_phone": "+234 803 000 0033",
+    "phone_normalized": "+2348030000033",
+    "parent_email": "family33@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.431Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 34,
+  "fields": {
+    "parent_name": "Ethan Martin",
+    "parent_phone": "+234 803 000 0034",
+    "phone_normalized": "+2348030000034",
+    "parent_email": "family34@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.431Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 35,
+  "fields": {
+    "parent_name": "Abena Owusu",
+    "parent_phone": "+234 803 000 0035",
+    "phone_normalized": "+2348030000035",
+    "parent_email": "family35@example.test",
+    "country": "Nigeria",
+    "created": "2026-11-25T17:15:16.431Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 36,
+  "fields": {
+    "parent_name": "Ishadah Grace",
+    "parent_phone": "+2349075734956",
+    "phone_normalized": "+2349075734956",
+    "parent_email": "danakinyemie@gmail.com",
+    "country": "Nigeria",
+    "created": "2026-11-26T05:51:19.002Z"
+  }
+},
+{
+  "model": "tracker.family",
+  "pk": 37,
+  "fields": {
+    "parent_name": "Gregor Clagne",
+    "parent_phone": "+2349077789196",
+    "phone_normalized": "+2349077789196",
+    "parent_email": "roarinsight.corp@gmail.com",
+    "country": "Nigeria",
+    "created": "2026-11-27T08:59:08.110Z"
+  }
+},
+{
+  "model": "tracker.monthlyenrollmentsequence",
+  "pk": 1,
+  "fields": {
+    "year": 2026,
+    "month": 11,
+    "last_number": 1
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 1,
+  "fields": {
+    "family": 1,
+    "child_name": "Amara Adeyemi",
+    "submission_ref": "TEST-1",
+    "school_year": "Year 12",
+    "assessment_day": "Wednesday",
+    "proposed_classes": "Reading and Science",
+    "reference": "GS-0001",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "new",
+    "status_changed_at": "2026-11-26T04:44:11.363Z",
+    "assessment_date": "2026-11-25",
+    "assessment_time": "12:00:00",
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": "2026-11-25",
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-25T12:00:00Z",
+    "subjects": [
+      4,
+      7
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 2,
+  "fields": {
+    "family": 1,
+    "child_name": "Chika Adeyemi",
+    "submission_ref": "TEST-2",
+    "school_year": "Year 5",
+    "assessment_day": "Flexible",
+    "proposed_classes": "Reading and Science",
+    "reference": "GS-0002",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "new",
+    "status_changed_at": "2026-11-24T12:00:00Z",
+    "assessment_date": null,
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-11-25",
+    "next_followup": "2026-11-25",
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-24T12:00:00Z",
+    "subjects": [
+      5,
+      6,
+      8
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 3,
+  "fields": {
+    "family": 2,
+    "child_name": "Dara Okafor",
+    "submission_ref": "TEST-3",
+    "school_year": "Year 7",
+    "assessment_day": "Flexible",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0003",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "new",
+    "status_changed_at": "2026-11-23T12:00:00Z",
+    "assessment_date": null,
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-11-25",
+    "next_followup": "2026-12-14",
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-23T12:00:00Z",
+    "subjects": [
+      2,
+      3,
+      7
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 4,
+  "fields": {
+    "family": 3,
+    "child_name": "Efe Eze",
+    "submission_ref": "TEST-4",
+    "school_year": "Year 7",
+    "assessment_day": "Monday",
+    "proposed_classes": "Mathematics, English",
+    "reference": "GS-0004",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "new",
+    "status_changed_at": "2026-11-22T12:00:00Z",
+    "assessment_date": null,
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": "2026-11-23",
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-22T12:00:00Z",
+    "subjects": [
+      2,
+      3,
+      8
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 5,
+  "fields": {
+    "family": 4,
+    "child_name": "Eniola Adebayo",
+    "submission_ref": "TEST-5",
+    "school_year": "Year 7",
+    "assessment_day": "Flexible",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0005",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "new",
+    "status_changed_at": "2026-11-21T12:00:00Z",
+    "assessment_date": null,
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-11-25",
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-21T12:00:00Z",
+    "subjects": [
+      3,
+      5
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 6,
+  "fields": {
+    "family": 4,
+    "child_name": "Fiyin Adebayo",
+    "submission_ref": "TEST-6",
+    "school_year": "Year 4",
+    "assessment_day": "Flexible",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0006",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "new",
+    "status_changed_at": "2026-07-24T12:00:00Z",
+    "assessment_date": null,
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-09-20",
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-07-24T12:00:00Z",
+    "subjects": [
+      7,
+      8
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 7,
+  "fields": {
+    "family": 5,
+    "child_name": "Ife Balogun",
+    "submission_ref": "TEST-7",
+    "school_year": "Year 4",
+    "assessment_day": "Saturday",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0007",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "new",
+    "status_changed_at": "2026-07-19T12:00:00Z",
+    "assessment_date": null,
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": "2026-11-18",
+    "notes": "Interested in a small group class.",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-07-19T12:00:00Z",
+    "subjects": [
+      1,
+      8
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 8,
+  "fields": {
+    "family": 6,
+    "child_name": "Ikenna Bello",
+    "submission_ref": "TEST-8",
+    "school_year": "Year 3",
+    "assessment_day": "Flexible",
+    "proposed_classes": "Mathematics, English",
+    "reference": "GS-0008",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "new",
+    "status_changed_at": "2026-10-26T12:00:00Z",
+    "assessment_date": null,
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-11-21",
+    "next_followup": "2026-12-16",
+    "notes": "Parent prefers weekday sessions.",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-10-26T12:00:00Z",
+    "subjects": [
+      5,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 9,
+  "fields": {
+    "family": 7,
+    "child_name": "Kamsi Musa",
+    "submission_ref": "TEST-9",
+    "school_year": "Year 8",
+    "assessment_day": "Wednesday",
+    "proposed_classes": "Mathematics, English",
+    "reference": "GS-0009",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "new",
+    "status_changed_at": "2026-11-26T04:44:11.397Z",
+    "assessment_date": "2026-11-29",
+    "assessment_time": "01:00:00",
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-08-29",
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-06-09T12:00:00Z",
+    "subjects": [
+      2,
+      3,
+      5
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 10,
+  "fields": {
+    "family": 8,
+    "child_name": "Kanyin Nwosu",
+    "submission_ref": "TEST-10",
+    "school_year": "Year 12",
+    "assessment_day": "Wednesday",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0010",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "new",
+    "status_changed_at": "2026-07-20T12:00:00Z",
+    "assessment_date": null,
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": "2026-11-24",
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-07-20T12:00:00Z",
+    "subjects": [
+      3,
+      7
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 11,
+  "fields": {
+    "family": 9,
+    "child_name": "Kelechi Ojo",
+    "submission_ref": "TEST-11",
+    "school_year": "Year 7",
+    "assessment_day": "Flexible",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0011",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "assessment_booked",
+    "status_changed_at": "2026-11-26T04:54:37.251Z",
+    "assessment_date": "2026-11-30",
+    "assessment_time": "23:30:00",
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-07-30",
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-06-21T12:00:00Z",
+    "subjects": [
+      1,
+      7
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 12,
+  "fields": {
+    "family": 10,
+    "child_name": "Lola Lawal",
+    "submission_ref": "TEST-12",
+    "school_year": "Year 9",
+    "assessment_day": "Monday",
+    "proposed_classes": "Mathematics, English",
+    "reference": "GS-0012",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "new",
+    "status_changed_at": "2026-10-22T12:00:00Z",
+    "assessment_date": null,
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-11-14",
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-10-22T12:00:00Z",
+    "subjects": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 13,
+  "fields": {
+    "family": 11,
+    "child_name": "Mide Obi",
+    "submission_ref": "TEST-13",
+    "school_year": "Year 8",
+    "assessment_day": "Saturday",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0013",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "assessment_booked",
+    "status_changed_at": "2026-11-26T05:39:08.058Z",
+    "assessment_date": "2026-12-24",
+    "assessment_time": "09:00:00",
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": "2026-11-18",
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-07-20T12:00:00Z",
+    "subjects": [
+      5,
+      7,
+      8
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 14,
+  "fields": {
+    "family": 11,
+    "child_name": "Nnamdi Obi",
+    "submission_ref": "TEST-14",
+    "school_year": "Year 5",
+    "assessment_day": "Wednesday",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0014",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "new",
+    "status_changed_at": "2026-10-06T12:00:00Z",
+    "assessment_date": null,
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-11-15",
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-10-06T12:00:00Z",
+    "subjects": [
+      2,
+      5
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 15,
+  "fields": {
+    "family": 12,
+    "child_name": "Obi Akinola",
+    "submission_ref": "TEST-15",
+    "school_year": "Year 6",
+    "assessment_day": "Wednesday",
+    "proposed_classes": "Mathematics, English",
+    "reference": "GS-0015",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "assessed",
+    "status_changed_at": "2026-08-13T12:00:00Z",
+    "assessment_date": "2026-08-13",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-11-02",
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-08-11T12:00:00Z",
+    "subjects": [
+      7,
+      8
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 16,
+  "fields": {
+    "family": 12,
+    "child_name": "Ola Akinola",
+    "submission_ref": "TEST-16",
+    "school_year": "Year 10",
+    "assessment_day": "Monday",
+    "proposed_classes": "Reading and Science",
+    "reference": "GS-0016",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "assessed",
+    "status_changed_at": "2026-06-17T12:00:00Z",
+    "assessment_date": "2026-06-17",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": "2026-11-23",
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-06-10T12:00:00Z",
+    "subjects": [
+      3,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 17,
+  "fields": {
+    "family": 12,
+    "child_name": "Onyeka Akinola",
+    "submission_ref": "TEST-17",
+    "school_year": "Year 7",
+    "assessment_day": "Flexible",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0017",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "assessed",
+    "status_changed_at": "2026-10-18T12:00:00Z",
+    "assessment_date": "2026-10-18",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-10-11",
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-10-05T12:00:00Z",
+    "subjects": [
+      2,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 18,
+  "fields": {
+    "family": 13,
+    "child_name": "Ore Umeh",
+    "submission_ref": "TEST-18",
+    "school_year": "Year 10",
+    "assessment_day": "Flexible",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0018",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "assessed",
+    "status_changed_at": "2026-09-30T12:00:00Z",
+    "assessment_date": "2026-09-30",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-11-14",
+    "next_followup": "2026-11-25",
+    "notes": "Interested in a small group class.",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-09-15T12:00:00Z",
+    "subjects": [
+      2,
+      5,
+      7
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 19,
+  "fields": {
+    "family": 14,
+    "child_name": "Sade Sani",
+    "submission_ref": "TEST-19",
+    "school_year": "Year 4",
+    "assessment_day": "Wednesday",
+    "proposed_classes": "Reading and Science",
+    "reference": "GS-0019",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "assessed",
+    "status_changed_at": "2026-10-09T12:00:00Z",
+    "assessment_date": "2026-10-09",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": "2026-11-24",
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-09-12T12:00:00Z",
+    "subjects": [
+      4,
+      5,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 20,
+  "fields": {
+    "family": 14,
+    "child_name": "Tami Sani",
+    "submission_ref": "TEST-20",
+    "school_year": "Year 3",
+    "assessment_day": "Saturday",
+    "proposed_classes": "Reading and Science",
+    "reference": "GS-0020",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "assessed",
+    "status_changed_at": "2026-06-09T12:00:00Z",
+    "assessment_date": "2026-06-09",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-09-02",
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-06-03T12:00:00Z",
+    "subjects": [
+      2,
+      5
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 21,
+  "fields": {
+    "family": 15,
+    "child_name": "Tobi Ogunleye",
+    "submission_ref": "TEST-21",
+    "school_year": "Year 12",
+    "assessment_day": "Wednesday",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0021",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "assessed",
+    "status_changed_at": "2026-09-29T12:00:00Z",
+    "assessment_date": "2026-09-29",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-11-23",
+    "next_followup": null,
+    "notes": "Sent programme details by email.",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-09-11T12:00:00Z",
+    "subjects": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 22,
+  "fields": {
+    "family": 16,
+    "child_name": "Ugo Ibe",
+    "submission_ref": "TEST-22",
+    "school_year": "Year 4",
+    "assessment_day": "Monday",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0022",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "assessed",
+    "status_changed_at": "2026-08-08T12:00:00Z",
+    "assessment_date": "2026-08-08",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": "2026-11-23",
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-08-02T12:00:00Z",
+    "subjects": [
+      3,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 23,
+  "fields": {
+    "family": 17,
+    "child_name": "Zara Aluko",
+    "submission_ref": "TEST-23",
+    "school_year": "Year 4",
+    "assessment_day": "Saturday",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0023",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "assessed",
+    "status_changed_at": "2026-07-21T12:00:00Z",
+    "assessment_date": "2026-07-21",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-08-30",
+    "next_followup": "2026-12-02",
+    "notes": "Parent prefers weekday sessions.",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-06-24T12:00:00Z",
+    "subjects": [
+      1,
+      4,
+      5
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 24,
+  "fields": {
+    "family": 18,
+    "child_name": "Ayo Abdullahi",
+    "submission_ref": "TEST-24",
+    "school_year": "Year 6",
+    "assessment_day": "Monday",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0024",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "assessed",
+    "status_changed_at": "2026-11-11T12:00:00Z",
+    "assessment_date": "2026-11-11",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": "2026-11-11",
+    "next_followup": null,
+    "notes": "Follow up after the school term.",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-07T12:00:00Z",
+    "subjects": [
+      5,
+      6,
+      8
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 25,
+  "fields": {
+    "family": 19,
+    "child_name": "Boma Anyanwu",
+    "submission_ref": "TEST-25",
+    "school_year": "Year 9",
+    "assessment_day": "Saturday",
+    "proposed_classes": "Reading and Science",
+    "reference": "GS-0025",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-07-10T12:00:00Z",
+    "assessment_date": "2026-06-30",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-07-10",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": true,
+    "archived_at": "2026-11-25T12:00:00Z",
+    "created": "2026-06-07T12:00:00Z",
+    "subjects": [
+      2,
+      3,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 26,
+  "fields": {
+    "family": 19,
+    "child_name": "Chinwe Anyanwu",
+    "submission_ref": "TEST-26",
+    "school_year": "Year 9",
+    "assessment_day": "Saturday",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0026",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-09-09T12:00:00Z",
+    "assessment_date": "2026-08-07",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-09-09",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "Interested in a small group class.",
+    "is_archived": true,
+    "archived_at": "2026-11-25T12:00:00Z",
+    "created": "2026-07-16T12:00:00Z",
+    "subjects": [
+      5,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 27,
+  "fields": {
+    "family": 20,
+    "child_name": "Damilola Bakare",
+    "submission_ref": "TEST-27",
+    "school_year": "Year 7",
+    "assessment_day": "Flexible",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0027",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-09-24T12:00:00Z",
+    "assessment_date": "2026-09-08",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-09-24",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": true,
+    "archived_at": "2026-11-25T12:00:00Z",
+    "created": "2026-08-29T12:00:00Z",
+    "subjects": [
+      2,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 28,
+  "fields": {
+    "family": 21,
+    "child_name": "Ebuka Iwu",
+    "submission_ref": "TEST-28",
+    "school_year": "Year 5",
+    "assessment_day": "Monday",
+    "proposed_classes": "Mathematics, English",
+    "reference": "GS-0028",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-08-01T12:00:00Z",
+    "assessment_date": "2026-07-03",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-08-01",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "Follow up after the school term.",
+    "is_archived": true,
+    "archived_at": "2026-11-25T12:00:00Z",
+    "created": "2026-07-01T12:00:00Z",
+    "subjects": [
+      1,
+      4,
+      5
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 29,
+  "fields": {
+    "family": 21,
+    "child_name": "Folami Iwu",
+    "submission_ref": "TEST-29",
+    "school_year": "Year 9",
+    "assessment_day": "Flexible",
+    "proposed_classes": "Reading and Science",
+    "reference": "GS-0029",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-11-15T12:00:00Z",
+    "assessment_date": "2026-11-01",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-11-15",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-10-20T12:00:00Z",
+    "subjects": [
+      2,
+      3
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 30,
+  "fields": {
+    "family": 22,
+    "child_name": "Ireti Danjuma",
+    "submission_ref": "TEST-30",
+    "school_year": "Year 13",
+    "assessment_day": "Flexible",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0030",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-11-23T12:00:00Z",
+    "assessment_date": "2026-07-07",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-11-23",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-07-06T12:00:00Z",
+    "subjects": [
+      1,
+      8
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 31,
+  "fields": {
+    "family": 23,
+    "child_name": "Jide Afolayan",
+    "submission_ref": "TEST-31",
+    "school_year": "Year 9",
+    "assessment_day": "Saturday",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0031",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-10-31T12:00:00Z",
+    "assessment_date": "2026-09-30",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-10-31",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "Parent prefers weekday sessions.",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-09-12T12:00:00Z",
+    "subjects": [
+      1,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 32,
+  "fields": {
+    "family": 23,
+    "child_name": "Kosi Afolayan",
+    "submission_ref": "TEST-32",
+    "school_year": "Year 8",
+    "assessment_day": "Saturday",
+    "proposed_classes": "Mathematics, English",
+    "reference": "GS-0032",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-09-12T12:00:00Z",
+    "assessment_date": "2026-08-09",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-09-12",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-07-13T12:00:00Z",
+    "subjects": [
+      4,
+      8
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 33,
+  "fields": {
+    "family": 24,
+    "child_name": "Lekan Nnamdi",
+    "submission_ref": "TEST-33",
+    "school_year": "Year 5",
+    "assessment_day": "Flexible",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0033",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-11-24T12:00:00Z",
+    "assessment_date": "2026-11-15",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-11-24",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-07T12:00:00Z",
+    "subjects": [
+      3,
+      5
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 34,
+  "fields": {
+    "family": 25,
+    "child_name": "Muna Garba",
+    "submission_ref": "TEST-34",
+    "school_year": "Year 10",
+    "assessment_day": "Flexible",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0034",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-11-05T12:00:00Z",
+    "assessment_date": "2026-10-13",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-11-05",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-10-01T12:00:00Z",
+    "subjects": [
+      2,
+      4,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 35,
+  "fields": {
+    "family": 26,
+    "child_name": "Nneoma Shonibare",
+    "submission_ref": "TEST-35",
+    "school_year": "Year 3",
+    "assessment_day": "Saturday",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0035",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-10-15T12:00:00Z",
+    "assessment_date": "2026-08-13",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-10-15",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-08-08T12:00:00Z",
+    "subjects": [
+      2,
+      3
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 36,
+  "fields": {
+    "family": 27,
+    "child_name": "Oge Ekwueme",
+    "submission_ref": "TEST-36",
+    "school_year": "Year 5",
+    "assessment_day": "Monday",
+    "proposed_classes": "Mathematics, English",
+    "reference": "GS-0036",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-10-09T12:00:00Z",
+    "assessment_date": "2026-09-05",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-10-09",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-08-18T12:00:00Z",
+    "subjects": [
+      1,
+      4,
+      7
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 37,
+  "fields": {
+    "family": 27,
+    "child_name": "Pele Ekwueme",
+    "submission_ref": "TEST-37",
+    "school_year": "Year 13",
+    "assessment_day": "Wednesday",
+    "proposed_classes": "Mathematics, English",
+    "reference": "GS-0037",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-11-05T12:00:00Z",
+    "assessment_date": "2026-07-24",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-11-05",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "Interested in a small group class.",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-07-07T12:00:00Z",
+    "subjects": [
+      1,
+      3,
+      5
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 38,
+  "fields": {
+    "family": 28,
+    "child_name": "Ronke Oladipo",
+    "submission_ref": "TEST-38",
+    "school_year": "Year 5",
+    "assessment_day": "Saturday",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0038",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-09-02T12:00:00Z",
+    "assessment_date": "2026-07-15",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-09-02",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-06-23T12:00:00Z",
+    "subjects": [
+      2,
+      3,
+      4
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 39,
+  "fields": {
+    "family": 29,
+    "child_name": "Somto Mensah",
+    "submission_ref": "TEST-39",
+    "school_year": "Year 13",
+    "assessment_day": "Flexible",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0039",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-11-17T12:00:00Z",
+    "assessment_date": "2026-06-14",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-11-17",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-06-13T12:00:00Z",
+    "subjects": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 40,
+  "fields": {
+    "family": 29,
+    "child_name": "Tayo Mensah",
+    "submission_ref": "TEST-40",
+    "school_year": "Year 5",
+    "assessment_day": "Monday",
+    "proposed_classes": "Mathematics, English",
+    "reference": "GS-0040",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-10-09T12:00:00Z",
+    "assessment_date": "2026-09-20",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-10-09",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-09-02T12:00:00Z",
+    "subjects": [
+      1,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 41,
+  "fields": {
+    "family": 30,
+    "child_name": "Teni Boateng",
+    "submission_ref": "TEST-41",
+    "school_year": "Year 11",
+    "assessment_day": "Wednesday",
+    "proposed_classes": "Reading and Science",
+    "reference": "GS-0041",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-09-26T12:00:00Z",
+    "assessment_date": "2026-08-29",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-09-26",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "Follow up after the school term.",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-08-19T12:00:00Z",
+    "subjects": [
+      2,
+      6,
+      7
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 42,
+  "fields": {
+    "family": 30,
+    "child_name": "Yewande Boateng",
+    "submission_ref": "TEST-42",
+    "school_year": "Year 12",
+    "assessment_day": "Saturday",
+    "proposed_classes": "Mathematics, English",
+    "reference": "GS-0042",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "started",
+    "status_changed_at": "2026-11-21T12:00:00Z",
+    "assessment_date": "2026-11-16",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": "2026-11-21",
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-03T12:00:00Z",
+    "subjects": [
+      2,
+      5,
+      7
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 43,
+  "fields": {
+    "family": 30,
+    "child_name": "Zikora Boateng",
+    "submission_ref": "TEST-43",
+    "school_year": "Year 13",
+    "assessment_day": "Flexible",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0043",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "not_proceeding",
+    "status_changed_at": "2026-11-08T12:00:00Z",
+    "assessment_date": "2026-10-16",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "Too expensive",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "Parent prefers weekday sessions.",
+    "is_archived": true,
+    "archived_at": "2026-11-25T12:00:00Z",
+    "created": "2026-09-19T12:00:00Z",
+    "subjects": [
+      3,
+      5,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 44,
+  "fields": {
+    "family": 31,
+    "child_name": "Abiola Williams",
+    "submission_ref": "TEST-44",
+    "school_year": "Year 9",
+    "assessment_day": "Saturday",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0044",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "not_proceeding",
+    "status_changed_at": "2026-10-22T12:00:00Z",
+    "assessment_date": "2026-10-01",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "Timing did not work",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": true,
+    "archived_at": "2026-11-25T12:00:00Z",
+    "created": "2026-09-25T12:00:00Z",
+    "subjects": [
+      4,
+      7
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 45,
+  "fields": {
+    "family": 31,
+    "child_name": "Bunmi Williams",
+    "submission_ref": "TEST-45",
+    "school_year": "Year 8",
+    "assessment_day": "Saturday",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0045",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "not_proceeding",
+    "status_changed_at": "2026-11-22T12:00:00Z",
+    "assessment_date": "2026-08-03",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "Timing did not work",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "Interested in a small group class.",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-07-26T12:00:00Z",
+    "subjects": [
+      3,
+      7
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 46,
+  "fields": {
+    "family": 32,
+    "child_name": "Dike Campbell",
+    "submission_ref": "TEST-46",
+    "school_year": "Year 8",
+    "assessment_day": "Saturday",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0046",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "not_proceeding",
+    "status_changed_at": "2026-10-03T12:00:00Z",
+    "assessment_date": "2026-09-25",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "No response",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "Follow up after the school term.",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-08-29T12:00:00Z",
+    "subjects": [
+      2,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 47,
+  "fields": {
+    "family": 33,
+    "child_name": "Ejiro Asare",
+    "submission_ref": "TEST-47",
+    "school_year": "Year 7",
+    "assessment_day": "Saturday",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0047",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "not_proceeding",
+    "status_changed_at": "2026-08-11T12:00:00Z",
+    "assessment_date": "2026-07-26",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "Timing did not work",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-07-01T12:00:00Z",
+    "subjects": [
+      1,
+      3,
+      7
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 48,
+  "fields": {
+    "family": 33,
+    "child_name": "Folarin Asare",
+    "submission_ref": "TEST-48",
+    "school_year": "Year 13",
+    "assessment_day": "Wednesday",
+    "proposed_classes": "Mathematics, Coding",
+    "reference": "GS-0048",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "not_proceeding",
+    "status_changed_at": "2026-10-31T12:00:00Z",
+    "assessment_date": "2026-06-26",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "No response",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-06-01T12:00:00Z",
+    "subjects": [
+      6,
+      7
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 49,
+  "fields": {
+    "family": 34,
+    "child_name": "Ifeanyi Martin",
+    "submission_ref": "TEST-49",
+    "school_year": "Year 11",
+    "assessment_day": "Saturday",
+    "proposed_classes": "Reading and Science",
+    "reference": "GS-0049",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "not_proceeding",
+    "status_changed_at": "2026-10-27T12:00:00Z",
+    "assessment_date": "2026-10-09",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "No response",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-10-08T12:00:00Z",
+    "subjects": [
+      4,
+      7,
+      8
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 50,
+  "fields": {
+    "family": 35,
+    "child_name": "Jumoke Owusu",
+    "submission_ref": "TEST-50",
+    "school_year": "Year 6",
+    "assessment_day": "Monday",
+    "proposed_classes": "English, Creative Writing",
+    "reference": "GS-0050",
+    "preferred_assessment_date": null,
+    "class_schedule": {},
+    "time_zone": "",
+    "status": "not_proceeding",
+    "status_changed_at": "2026-09-02T12:00:00Z",
+    "assessment_date": "2026-08-28",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "No response",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "Sent programme details by email.",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-08-27T12:00:00Z",
+    "subjects": [
+      5,
+      6,
+      8
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 51,
+  "fields": {
+    "family": 36,
+    "child_name": "Might Isadah",
+    "submission_ref": "bf07d5cf-2456-4b0c-aa56-67109799f19b",
+    "school_year": "Year 10",
+    "assessment_day": "Sun 29 Nov 2026",
+    "proposed_classes": "Mon, Thu, Sun at 6:00 PM (Nigeria (WAT))",
+    "reference": "GS-0051",
+    "preferred_assessment_date": "2026-11-29",
+    "class_schedule": {
+      "mon": "18:00",
+      "thu": "18:00",
+      "sun": "18:00"
+    },
+    "time_zone": "Africa/Lagos",
+    "status": "assessment_booked",
+    "status_changed_at": "2026-11-27T07:52:42.922Z",
+    "assessment_date": "2026-12-18",
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-26T05:51:19.014Z",
+    "subjects": [
+      1,
+      3,
+      6
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 52,
+  "fields": {
+    "family": 36,
+    "child_name": "Maervel Isadah",
+    "submission_ref": "bf07d5cf-2456-4b0c-aa56-67109799f19b",
+    "school_year": "Year 7",
+    "assessment_day": "Mon 30 Nov 2026",
+    "proposed_classes": "Mon, Thu, Sun at 6:00 PM (Nigeria (WAT))",
+    "reference": "GS-0052",
+    "preferred_assessment_date": "2026-11-30",
+    "class_schedule": {
+      "mon": "18:00",
+      "thu": "18:00",
+      "sun": "18:00"
+    },
+    "time_zone": "Africa/Lagos",
+    "status": "assessment_booked",
+    "status_changed_at": "2026-11-27T06:53:14.308Z",
+    "assessment_date": "2026-11-30",
+    "assessment_time": "17:00:00",
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-26T05:51:19.038Z",
+    "subjects": [
+      2,
+      4,
+      5
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 53,
+  "fields": {
+    "family": 36,
+    "child_name": "Emperor Greyhair",
+    "submission_ref": "429453a1-fbce-49b2-a1c1-bd65ebaceaf1",
+    "school_year": "Year 10",
+    "assessment_day": "Wed 2 Dec 2026",
+    "proposed_classes": "Mon, Wed, Fri, Sun at 6:00 PM (Nigeria (WAT))",
+    "reference": "GS-0053",
+    "preferred_assessment_date": "2026-12-02",
+    "class_schedule": {
+      "mon": "18:00",
+      "wed": "18:00",
+      "fri": "18:00",
+      "sun": "18:00"
+    },
+    "time_zone": "Africa/Lagos",
+    "status": "new",
+    "status_changed_at": "2026-11-27T07:47:07.499Z",
+    "assessment_date": null,
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-27T07:47:07.506Z",
+    "subjects": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 54,
+  "fields": {
+    "family": 36,
+    "child_name": "Diane Greyhair",
+    "submission_ref": "429453a1-fbce-49b2-a1c1-bd65ebaceaf1",
+    "school_year": "Year 5",
+    "assessment_day": "Fri 4 Dec 2026",
+    "proposed_classes": "Mon, Thu, Sun at 6:00 PM (Nigeria (WAT))",
+    "reference": "GS-0054",
+    "preferred_assessment_date": "2026-12-04",
+    "class_schedule": {
+      "mon": "18:00",
+      "thu": "18:00",
+      "sun": "18:00"
+    },
+    "time_zone": "Africa/Lagos",
+    "status": "new",
+    "status_changed_at": "2026-11-27T07:47:07.539Z",
+    "assessment_date": null,
+    "assessment_time": null,
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-27T07:47:07.540Z",
+    "subjects": [
+      1,
+      3
+    ]
+  }
+},
+{
+  "model": "tracker.enquiry",
+  "pk": 55,
+  "fields": {
+    "family": 37,
+    "child_name": "Hillary Clagne",
+    "submission_ref": "633df88d-b10b-4a61-bf51-47b8ee7563b9",
+    "school_year": "Year 10",
+    "assessment_day": "Thu 10 Dec 2026",
+    "proposed_classes": "Wed, Sun at 6:00 PM (Nigeria (WAT))",
+    "reference": "GS-NG-Y10-261101",
+    "preferred_assessment_date": "2026-12-10",
+    "class_schedule": {
+      "wed": "18:00",
+      "sun": "18:00"
+    },
+    "time_zone": "Africa/Lagos",
+    "status": "assessment_booked",
+    "status_changed_at": "2026-11-27T09:01:16.235Z",
+    "assessment_date": "2026-12-24",
+    "assessment_time": "14:00:00",
+    "tutor": "",
+    "start_date": null,
+    "not_proceeding_reason": "",
+    "last_contacted": null,
+    "next_followup": null,
+    "notes": "",
+    "is_archived": false,
+    "archived_at": null,
+    "created": "2026-11-27T08:59:08.123Z",
+    "subjects": [
+      3,
+      5
+    ]
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 1,
+  "fields": {
+    "enquiry": 1,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-25T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 2,
+  "fields": {
+    "enquiry": 2,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-24T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 3,
+  "fields": {
+    "enquiry": 3,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-23T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 4,
+  "fields": {
+    "enquiry": 4,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-22T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 5,
+  "fields": {
+    "enquiry": 5,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-21T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 6,
+  "fields": {
+    "enquiry": 6,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-07-24T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 7,
+  "fields": {
+    "enquiry": 7,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-07-19T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 8,
+  "fields": {
+    "enquiry": 8,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-10-26T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 9,
+  "fields": {
+    "enquiry": 9,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-06-09T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 10,
+  "fields": {
+    "enquiry": 10,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-07-20T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 11,
+  "fields": {
+    "enquiry": 11,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-06-21T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 12,
+  "fields": {
+    "enquiry": 12,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-10-22T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 13,
+  "fields": {
+    "enquiry": 13,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-07-20T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 14,
+  "fields": {
+    "enquiry": 14,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-10-06T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 15,
+  "fields": {
+    "enquiry": 15,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-08-11T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 16,
+  "fields": {
+    "enquiry": 15,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-08-13T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 17,
+  "fields": {
+    "enquiry": 16,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-06-10T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 18,
+  "fields": {
+    "enquiry": 16,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-06-17T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 19,
+  "fields": {
+    "enquiry": 17,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-10-05T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 20,
+  "fields": {
+    "enquiry": 17,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-10-18T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 21,
+  "fields": {
+    "enquiry": 18,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-09-15T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 22,
+  "fields": {
+    "enquiry": 18,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-09-30T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 23,
+  "fields": {
+    "enquiry": 19,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-09-12T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 24,
+  "fields": {
+    "enquiry": 19,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-10-09T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 25,
+  "fields": {
+    "enquiry": 20,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-06-03T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 26,
+  "fields": {
+    "enquiry": 20,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-06-09T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 27,
+  "fields": {
+    "enquiry": 21,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-09-11T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 28,
+  "fields": {
+    "enquiry": 21,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-09-29T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 29,
+  "fields": {
+    "enquiry": 22,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-08-02T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 30,
+  "fields": {
+    "enquiry": 22,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-08-08T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 31,
+  "fields": {
+    "enquiry": 23,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-06-24T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 32,
+  "fields": {
+    "enquiry": 23,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-07-21T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 33,
+  "fields": {
+    "enquiry": 24,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-07T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 34,
+  "fields": {
+    "enquiry": 24,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-11-11T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 35,
+  "fields": {
+    "enquiry": 25,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-06-07T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 36,
+  "fields": {
+    "enquiry": 25,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-06-30T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 37,
+  "fields": {
+    "enquiry": 25,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-07-10T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 38,
+  "fields": {
+    "enquiry": 26,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-07-16T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 39,
+  "fields": {
+    "enquiry": 26,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-08-07T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 40,
+  "fields": {
+    "enquiry": 26,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-09-09T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 41,
+  "fields": {
+    "enquiry": 27,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-08-29T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 42,
+  "fields": {
+    "enquiry": 27,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-09-08T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 43,
+  "fields": {
+    "enquiry": 27,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-09-24T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 44,
+  "fields": {
+    "enquiry": 28,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-07-01T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 45,
+  "fields": {
+    "enquiry": 28,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-07-03T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 46,
+  "fields": {
+    "enquiry": 28,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-08-01T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 47,
+  "fields": {
+    "enquiry": 29,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-10-20T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 48,
+  "fields": {
+    "enquiry": 29,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-11-01T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 49,
+  "fields": {
+    "enquiry": 29,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-11-15T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 50,
+  "fields": {
+    "enquiry": 30,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-07-06T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 51,
+  "fields": {
+    "enquiry": 30,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-07-07T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 52,
+  "fields": {
+    "enquiry": 30,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-11-23T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 53,
+  "fields": {
+    "enquiry": 31,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-09-12T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 54,
+  "fields": {
+    "enquiry": 31,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-09-30T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 55,
+  "fields": {
+    "enquiry": 31,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-10-31T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 56,
+  "fields": {
+    "enquiry": 32,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-07-13T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 57,
+  "fields": {
+    "enquiry": 32,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-08-09T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 58,
+  "fields": {
+    "enquiry": 32,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-09-12T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 59,
+  "fields": {
+    "enquiry": 33,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-07T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 60,
+  "fields": {
+    "enquiry": 33,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-11-15T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 61,
+  "fields": {
+    "enquiry": 33,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-11-24T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 62,
+  "fields": {
+    "enquiry": 34,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-10-01T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 63,
+  "fields": {
+    "enquiry": 34,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-10-13T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 64,
+  "fields": {
+    "enquiry": 34,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-11-05T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 65,
+  "fields": {
+    "enquiry": 35,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-08-08T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 66,
+  "fields": {
+    "enquiry": 35,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-08-13T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 67,
+  "fields": {
+    "enquiry": 35,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-10-15T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 68,
+  "fields": {
+    "enquiry": 36,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-08-18T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 69,
+  "fields": {
+    "enquiry": 36,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-09-05T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 70,
+  "fields": {
+    "enquiry": 36,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-10-09T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 71,
+  "fields": {
+    "enquiry": 37,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-07-07T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 72,
+  "fields": {
+    "enquiry": 37,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-07-24T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 73,
+  "fields": {
+    "enquiry": 37,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-11-05T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 74,
+  "fields": {
+    "enquiry": 38,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-06-23T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 75,
+  "fields": {
+    "enquiry": 38,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-07-15T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 76,
+  "fields": {
+    "enquiry": 38,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-09-02T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 77,
+  "fields": {
+    "enquiry": 39,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-06-13T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 78,
+  "fields": {
+    "enquiry": 39,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-06-14T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 79,
+  "fields": {
+    "enquiry": 39,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-11-17T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 80,
+  "fields": {
+    "enquiry": 40,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-09-02T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 81,
+  "fields": {
+    "enquiry": 40,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-09-20T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 82,
+  "fields": {
+    "enquiry": 40,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-10-09T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 83,
+  "fields": {
+    "enquiry": 41,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-08-19T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 84,
+  "fields": {
+    "enquiry": 41,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-08-29T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 85,
+  "fields": {
+    "enquiry": 41,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-09-26T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 86,
+  "fields": {
+    "enquiry": 42,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-03T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 87,
+  "fields": {
+    "enquiry": 42,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-11-16T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 88,
+  "fields": {
+    "enquiry": 42,
+    "from_status": "assessed",
+    "to_status": "started",
+    "changed_at": "2026-11-21T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 89,
+  "fields": {
+    "enquiry": 43,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-09-19T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 90,
+  "fields": {
+    "enquiry": 43,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-10-16T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 91,
+  "fields": {
+    "enquiry": 43,
+    "from_status": "assessed",
+    "to_status": "not_proceeding",
+    "changed_at": "2026-11-08T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 92,
+  "fields": {
+    "enquiry": 44,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-09-25T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 93,
+  "fields": {
+    "enquiry": 44,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-10-01T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 94,
+  "fields": {
+    "enquiry": 44,
+    "from_status": "assessed",
+    "to_status": "not_proceeding",
+    "changed_at": "2026-10-22T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 95,
+  "fields": {
+    "enquiry": 45,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-07-26T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 96,
+  "fields": {
+    "enquiry": 45,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-08-03T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 97,
+  "fields": {
+    "enquiry": 45,
+    "from_status": "assessed",
+    "to_status": "not_proceeding",
+    "changed_at": "2026-11-22T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 98,
+  "fields": {
+    "enquiry": 46,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-08-29T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 99,
+  "fields": {
+    "enquiry": 46,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-09-25T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 100,
+  "fields": {
+    "enquiry": 46,
+    "from_status": "assessed",
+    "to_status": "not_proceeding",
+    "changed_at": "2026-10-03T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 101,
+  "fields": {
+    "enquiry": 47,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-07-01T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 102,
+  "fields": {
+    "enquiry": 47,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-07-26T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 103,
+  "fields": {
+    "enquiry": 47,
+    "from_status": "assessed",
+    "to_status": "not_proceeding",
+    "changed_at": "2026-08-11T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 104,
+  "fields": {
+    "enquiry": 48,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-06-01T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 105,
+  "fields": {
+    "enquiry": 48,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-06-26T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 106,
+  "fields": {
+    "enquiry": 48,
+    "from_status": "assessed",
+    "to_status": "not_proceeding",
+    "changed_at": "2026-10-31T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 107,
+  "fields": {
+    "enquiry": 49,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-10-08T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 108,
+  "fields": {
+    "enquiry": 49,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-10-09T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 109,
+  "fields": {
+    "enquiry": 49,
+    "from_status": "assessed",
+    "to_status": "not_proceeding",
+    "changed_at": "2026-10-27T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 110,
+  "fields": {
+    "enquiry": 50,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-08-27T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 111,
+  "fields": {
+    "enquiry": 50,
+    "from_status": "new",
+    "to_status": "assessed",
+    "changed_at": "2026-08-28T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 112,
+  "fields": {
+    "enquiry": 50,
+    "from_status": "assessed",
+    "to_status": "not_proceeding",
+    "changed_at": "2026-09-02T12:00:00Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 113,
+  "fields": {
+    "enquiry": 1,
+    "from_status": "new",
+    "to_status": "assessment_booked",
+    "changed_at": "2026-11-25T17:54:47.951Z",
+    "changed_by": 1
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 114,
+  "fields": {
+    "enquiry": 9,
+    "from_status": "new",
+    "to_status": "assessment_booked",
+    "changed_at": "2026-11-25T22:58:47.941Z",
+    "changed_by": 1
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 115,
+  "fields": {
+    "enquiry": 1,
+    "from_status": "assessment_booked",
+    "to_status": "new",
+    "changed_at": "2026-11-26T04:44:11.373Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 116,
+  "fields": {
+    "enquiry": 9,
+    "from_status": "assessment_booked",
+    "to_status": "new",
+    "changed_at": "2026-11-26T04:44:11.401Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 117,
+  "fields": {
+    "enquiry": 11,
+    "from_status": "new",
+    "to_status": "assessment_booked",
+    "changed_at": "2026-11-26T04:54:37.258Z",
+    "changed_by": 1
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 118,
+  "fields": {
+    "enquiry": 13,
+    "from_status": "new",
+    "to_status": "assessment_booked",
+    "changed_at": "2026-11-26T05:39:08.068Z",
+    "changed_by": 1
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 119,
+  "fields": {
+    "enquiry": 51,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-26T05:51:19.021Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 120,
+  "fields": {
+    "enquiry": 52,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-26T05:51:19.039Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 121,
+  "fields": {
+    "enquiry": 52,
+    "from_status": "new",
+    "to_status": "assessment_booked",
+    "changed_at": "2026-11-27T06:53:14.317Z",
+    "changed_by": 1
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 122,
+  "fields": {
+    "enquiry": 53,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-27T07:47:07.523Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 123,
+  "fields": {
+    "enquiry": 54,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-27T07:47:07.541Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 124,
+  "fields": {
+    "enquiry": 51,
+    "from_status": "new",
+    "to_status": "assessment_booked",
+    "changed_at": "2026-11-27T07:49:44.852Z",
+    "changed_by": 1
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 125,
+  "fields": {
+    "enquiry": 51,
+    "from_status": "assessment_booked",
+    "to_status": "new",
+    "changed_at": "2026-11-27T07:52:14.714Z",
+    "changed_by": 1
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 126,
+  "fields": {
+    "enquiry": 51,
+    "from_status": "new",
+    "to_status": "assessment_booked",
+    "changed_at": "2026-11-27T07:52:42.930Z",
+    "changed_by": 1
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 127,
+  "fields": {
+    "enquiry": 55,
+    "from_status": "",
+    "to_status": "new",
+    "changed_at": "2026-11-27T08:59:08.141Z",
+    "changed_by": null
+  }
+},
+{
+  "model": "tracker.stagechange",
+  "pk": 128,
+  "fields": {
+    "enquiry": 55,
+    "from_status": "new",
+    "to_status": "assessment_booked",
+    "changed_at": "2026-11-27T09:01:16.250Z",
+    "changed_by": 1
+  }
+},
+{
+  "model": "tracker.studentmeeting",
+  "pk": 1,
+  "fields": {
+    "enquiry": 52,
+    "meet_url": "https://meet.google.com/uhn-jngv-awk",
+    "google_calendar_event_id": "40a1b40b3e144f0e9bdc6c0a87443df1",
+    "status": "ready",
+    "created_at": "2026-11-26T21:39:53.339Z",
+    "updated_at": "2026-11-26T21:39:56.561Z"
+  }
+},
+{
+  "model": "tracker.studentmeeting",
+  "pk": 2,
+  "fields": {
+    "enquiry": 13,
+    "meet_url": "https://meet.google.com/iiy-hmbn-cdu",
+    "google_calendar_event_id": "f9704d0ec8604139bf360080f814f158",
+    "status": "ready",
+    "created_at": "2026-11-27T07:54:24.084Z",
+    "updated_at": "2026-11-27T07:54:29.518Z"
+  }
+},
+{
+  "model": "tracker.studentmeeting",
+  "pk": 3,
+  "fields": {
+    "enquiry": 55,
+    "meet_url": "https://meet.google.com/ypt-pjfd-ash",
+    "google_calendar_event_id": "d58f3f7f78fd4f028045cd8e50b53d9a",
+    "status": "ready",
+    "created_at": "2026-11-27T09:06:22.567Z",
+    "updated_at": "2026-11-27T09:06:27.610Z"
+  }
+},
+{
+  "model": "recruitment.jobad",
+  "pk": 1,
+  "fields": {
+    "enquiry": 9,
+    "created_at": "2026-11-25T22:58:22.142Z",
+    "last_sent_at": "2026-11-25T22:58:22.142Z",
+    "reminder_sent": false,
+    "status": "pending",
+    "reversed_at": null,
+    "reversal_reason": ""
+  }
+},
+{
+  "model": "recruitment.jobad",
+  "pk": 2,
+  "fields": {
+    "enquiry": 11,
+    "created_at": "2026-11-26T04:54:37.264Z",
+    "last_sent_at": "2026-11-26T04:54:37.263Z",
+    "reminder_sent": false,
+    "status": "pending",
+    "reversed_at": null,
+    "reversal_reason": ""
+  }
+},
+{
+  "model": "recruitment.jobad",
+  "pk": 3,
+  "fields": {
+    "enquiry": 13,
+    "created_at": "2026-11-26T05:39:08.116Z",
+    "last_sent_at": "2026-11-26T05:39:10.932Z",
+    "reminder_sent": false,
+    "status": "sent",
+    "reversed_at": null,
+    "reversal_reason": ""
+  }
+},
+{
+  "model": "recruitment.jobad",
+  "pk": 4,
+  "fields": {
+    "enquiry": 52,
+    "created_at": "2026-11-27T06:53:14.323Z",
+    "last_sent_at": "2026-11-27T06:53:16.117Z",
+    "reminder_sent": false,
+    "status": "sent",
+    "reversed_at": null,
+    "reversal_reason": ""
+  }
+},
+{
+  "model": "recruitment.jobad",
+  "pk": 5,
+  "fields": {
+    "enquiry": 51,
+    "created_at": "2026-11-27T07:49:44.860Z",
+    "last_sent_at": "2026-11-27T07:49:52.703Z",
+    "reminder_sent": false,
+    "status": "sent",
+    "reversed_at": null,
+    "reversal_reason": ""
+  }
+},
+{
+  "model": "recruitment.jobad",
+  "pk": 6,
+  "fields": {
+    "enquiry": 55,
+    "created_at": "2026-11-27T09:01:16.261Z",
+    "last_sent_at": "2026-11-27T09:01:17.978Z",
+    "reminder_sent": false,
+    "status": "sent",
+    "reversed_at": null,
+    "reversal_reason": ""
+  }
+},
+{
+  "model": "recruitment.tutorapplication",
+  "pk": 1,
+  "fields": {
+    "job_ad": 3,
+    "subject": 5,
+    "full_name": "Irorunoluwa Daniel Akinyemi",
+    "email": "roarnml@gmail.com",
+    "whatsapp_number": "Nigeria",
+    "years_of_experience": 10,
+    "demo_video": "https://youtu.be/z1yUDtPUU94?si=iP8o8VmRrofL_c7U",
+    "cv": "tutor_cvs/Akinyemi_Daniel_AI_Engineer_Resume.pdf",
+    "is_approved": true,
+    "assessment_date": "2026-12-24",
+    "assessment_time": "09:00:00",
+    "assessment_link": "https://meet.google.com/iiy-hmbn-cdu",
+    "applied_at": "2026-11-26T05:40:27.207Z"
+  }
+},
+{
+  "model": "recruitment.tutorapplication",
+  "pk": 2,
+  "fields": {
+    "job_ad": 3,
+    "subject": 8,
+    "full_name": "Daniel Akinyemi",
+    "email": "akinyemi.irorunoluwa@lmu.edu.ng",
+    "whatsapp_number": "+2349075734956",
+    "years_of_experience": 20,
+    "demo_video": "https://youtu.be/dNWkwrqAkcM?si=KXZOJnCcgFuXigfx",
+    "cv": "tutor_cvs/DANIEL_IRORUNOLUWA_AKINYEMI_RESUME.pdf",
+    "is_approved": true,
+    "assessment_date": "2026-12-24",
+    "assessment_time": "12:00:00",
+    "assessment_link": "https://meet.google.com/iiy-hmbn-cdu",
+    "applied_at": "2026-11-26T05:43:51.717Z"
+  }
+},
+{
+  "model": "recruitment.tutorapplication",
+  "pk": 3,
+  "fields": {
+    "job_ad": 4,
+    "subject": 2,
+    "full_name": "Temilolu Adesoji",
+    "email": "roarnml@gmail.com",
+    "whatsapp_number": "Nigeria",
+    "years_of_experience": 9,
+    "demo_video": "https://youtube.com/playlist?list=PL-eep-5iLk017hF9sOFzOwg9ZMnHBYoOG&si=j4qR-CA-fb5nDyMM",
+    "cv": "tutor_cvs/DANIEL_IRORUNOLUWA_AKINYEMI_RESUME_nVyNe8j.pdf",
+    "is_approved": true,
+    "assessment_date": "2026-11-30",
+    "assessment_time": "17:00:00",
+    "assessment_link": "https://meet.google.com/uhn-jngv-awk",
+    "applied_at": "2026-11-27T06:55:54.730Z"
+  }
+},
+{
+  "model": "recruitment.tutorapplication",
+  "pk": 4,
+  "fields": {
+    "job_ad": 4,
+    "subject": 4,
+    "full_name": "Ajagbe Nifemi ",
+    "email": "danakinyemie@gmail.com",
+    "whatsapp_number": "+2349075734956",
+    "years_of_experience": 5,
+    "demo_video": "https://youtube.com/playlist?list=PL5iebibqhvx82AV2JcuC1tctdXncemO2i&si=zGtjTesL2nu7tjGK",
+    "cv": "tutor_cvs/Akinyemi_Daniel_AI_Engineer_Resume_TPzChUY.pdf",
+    "is_approved": true,
+    "assessment_date": "2026-11-30",
+    "assessment_time": "15:00:00",
+    "assessment_link": "https://meet.google.com/uhn-jngv-awk",
+    "applied_at": "2026-11-27T06:57:31.694Z"
+  }
+},
+{
+  "model": "recruitment.tutorapplication",
+  "pk": 5,
+  "fields": {
+    "job_ad": 4,
+    "subject": 5,
+    "full_name": "Irorunoluwa Daniel Akinyemi",
+    "email": "roarinsight.corp@gmail.com",
+    "whatsapp_number": "Nigeria",
+    "years_of_experience": 4,
+    "demo_video": "https://youtube.com/playlist?list=PLnb0FwCbM-50UuNjpeIrdEnlSbbMK891Q&si=9Iy_tZdBLsGxWLWy",
+    "cv": "tutor_cvs/DANIEL_IRORUNOLUWA_AKINYEMI_RESUME_eNAnpF8.pdf",
+    "is_approved": true,
+    "assessment_date": "2026-11-30",
+    "assessment_time": "14:00:00",
+    "assessment_link": "https://meet.google.com/uhn-jngv-awk",
+    "applied_at": "2026-11-27T06:58:56.721Z"
+  }
+},
+{
+  "model": "recruitment.tutorapplication",
+  "pk": 6,
+  "fields": {
+    "job_ad": 6,
+    "subject": 3,
+    "full_name": "Ayodeji Jefunmi",
+    "email": "roarnml@gmail.com",
+    "whatsapp_number": "Nigeria",
+    "years_of_experience": 5,
+    "demo_video": "https://youtu.be/7GySqEVU0C0?si=_r4iCxj91IXOos2n",
+    "cv": "tutor_cvs/Akinyemi_Daniel_AI_Engineer_Resume_UHkBdRr.pdf",
+    "is_approved": true,
+    "assessment_date": "2026-12-10",
+    "assessment_time": "14:00:00",
+    "assessment_link": "https://meet.google.com/ypt-pjfd-ash",
+    "applied_at": "2026-11-27T09:03:28.259Z"
+  }
+},
+{
+  "model": "recruitment.tutorapplication",
+  "pk": 7,
+  "fields": {
+    "job_ad": 6,
+    "subject": 5,
+    "full_name": "Akerelejobi Mathias",
+    "email": "danakinyemie@gmail.com",
+    "whatsapp_number": "+2349075734956",
+    "years_of_experience": 5,
+    "demo_video": "https://youtu.be/q6z_UCBM5Ek?si=RqORtVXxanoO58y9",
+    "cv": "tutor_cvs/DANIEL_IRORUNOLUWA_AKINYEMI_RESUME_ZvLEwTu.pdf",
+    "is_approved": true,
+    "assessment_date": "2026-12-24",
+    "assessment_time": "14:00:00",
+    "assessment_link": "https://meet.google.com/ypt-pjfd-ash",
+    "applied_at": "2026-11-27T09:38:29.477Z"
+  }
+},
+{
+  "model": "recruitment.assessmentreport",
+  "pk": 1,
+  "fields": {
+    "application": 1,
+    "current_level": "Beginner level. The student is currently developing foundational coding knowledge and understanding of basic programming concepts. Further practical exercises and guided instruction are recommended to strengthen conceptual understanding and independent problem-solving.",
+    "academic_strengths": "The student demonstrates an emerging interest in learning coding concepts and shows potential to develop logical thinking and problem-solving skills. With appropriate guidance and consistent practice, the student can build a strong foundation in programming.",
+    "areas_for_improvement": "The student needs further development in understanding programming fundamentals, applying logical reasoning to coding problems, writing structured code, and independently identifying and correcting errors. More hands-on practice is recommended.",
+    "recommendations": "Recommended learning plan: Structured beginner-level coding lessons covering programming fundamentals, computational thinking, variables, data types, conditional statements, loops, functions, and practical mini-projects.\r\n\r\nFrequency: Two sessions per week, with each session lasting 60–90 minutes. Short practice assignments should be given between sessions to reinforce learning. Progress should be reviewed periodically through practical coding exercises and project-based assessments.",
+    "submitted_at": "2026-11-27T08:02:09.098Z"
+  }
+},
+{
+  "model": "recruitment.assessmentreport",
+  "pk": 2,
+  "fields": {
+    "application": 6,
+    "current_level": "The student demonstrates a developing understanding of foundational scientific concepts. Hillary is at an introductory to developing level, with the potential to improve through structured lessons, guided explanations, and practical learning activities. Further assessment is recommended to establish proficiency across the different science topics.",
+    "academic_strengths": "The student shows potential for understanding scientific concepts and developing curiosity about the natural world. Hillary can benefit from explanations, illustrations, and real-life examples to connect scientific principles with everyday experiences. With consistent guidance, the student can develop stronger analytical and observational skills.",
+    "areas_for_improvement": "Further improvement is recommended in understanding and explaining scientific principles, retaining key concepts, applying scientific knowledge to practical situations, and interpreting scientific questions. The student should also develop stronger scientific reasoning, accurate use of terminology, and confidence when answering assessment questions.",
+    "recommendations": "A structured learning programme is recommended, covering foundational science concepts, topic-by-topic explanations, practical examples, diagrams, and problem-solving exercises. Lessons should incorporate regular revision, short quizzes, and application-based activities to reinforce understanding.\r\n\r\nFrequency: Two lessons per week, lasting 60–90 minutes per session. Assignments and revision exercises should be provided between lessons, with periodic assessments to monitor progress and identify areas requiring additional support.",
+    "submitted_at": "2026-11-27T09:15:55.774Z"
+  }
+},
+{
+  "model": "recruitment.assessmentreport",
+  "pk": 3,
+  "fields": {
+    "application": 7,
+    "current_level": "The student demonstrates a developing understanding of foundational scientific concepts. Hillary is at an introductory to developing level, with the potential to improve through structured lessons, guided explanations, and practical learning activities. Further assessment is recommended to establish proficiency across the different science topics.",
+    "academic_strengths": "The student shows potential for understanding scientific concepts and developing curiosity about the natural world. Hillary can benefit from explanations, illustrations, and real-life examples to connect scientific principles with everyday experiences. With consistent guidance, the student can develop stronger analytical and observational skills.",
+    "areas_for_improvement": "Further improvement is recommended in understanding and explaining scientific principles, retaining key concepts, applying scientific knowledge to practical situations, and interpreting scientific questions. The student should also develop stronger scientific reasoning, accurate use of terminology, and confidence when answering assessment questions.",
+    "recommendations": "A structured learning programme is recommended, covering foundational science concepts, topic-by-topic explanations, practical examples, diagrams, and problem-solving exercises. Lessons should incorporate regular revision, short quizzes, and application-based activities to reinforce understanding.\r\n\r\nFrequency: Two lessons per week, lasting 60–90 minutes per session. Assignments and revision exercises should be provided between lessons, with periodic assessments to monitor progress and identify areas requiring additional support.",
+    "submitted_at": "2026-11-27T09:53:06.631Z"
+  }
+}
+]
