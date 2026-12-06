@@ -1,0 +1,6 @@
+{
+  "$schema": "https://railway.com",
+  "deploy": {
+    "startCommand": "python manage.py collectstatic --noinput && gunicorn enquiry_tracker.wsgi"
+  }
+}
