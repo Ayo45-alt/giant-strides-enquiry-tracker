@@ -83,32 +83,17 @@ IS_PRODUCTION = APP_ENVIRONMENT == "production"
 
 DEBUG = env_bool("DJANGO_DEBUG", not IS_PRODUCTION)
 
-ALLOWED_HOSTS = env_list(
-    "DJANGO_ALLOWED_HOSTS",
-    default=[] if IS_PRODUCTION else [
-        "127.0.0.1",
-        "localhost",
-    ],
-)
+ALLOWED_HOSTS = [
+    ".railway.app",
+    "127.0.0.1",
+    "localhost",
+]
 
-CSRF_TRUSTED_ORIGINS = env_list(
-    "DJANGO_CSRF_TRUSTED_ORIGINS",
-    default=[] if IS_PRODUCTION else [
-        "http://127.0.0.1:8000",
-        "http://localhost:8000",
-    ],
-)
-
-if IS_PRODUCTION and not ALLOWED_HOSTS:
-    raise ValueError(
-        "DJANGO_ALLOWED_HOSTS must be configured in production."
-    )
-
-if IS_PRODUCTION and not CSRF_TRUSTED_ORIGINS:
-    raise ValueError(
-        "DJANGO_CSRF_TRUSTED_ORIGINS must be configured in production."
-    )
-
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.railway.app",
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
+]
 
 # ============================================================
 # 3. SECURITY CONFIGURATION
