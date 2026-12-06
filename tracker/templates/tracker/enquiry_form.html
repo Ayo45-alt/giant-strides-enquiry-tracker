@@ -100,11 +100,44 @@
         </div>
     </form>
 </section>
+{{ country_time_zone_data|json_script:"country-time-zone-data" }}
 <script>
     (function () {
+        const countrySelect = document.getElementById("id_location");
+        const timeZoneSelect = document.getElementById("id_time_zone");
+        const timeZoneData = JSON.parse(
+            document.getElementById("country-time-zone-data").textContent
+        );
         const countSelect = document.getElementById("id_child_count");
         const totalForms = document.querySelector('input[name="children-TOTAL_FORMS"]');
         const panels = document.querySelectorAll("[data-child-panel]");
+
+        function updateTimeZones(resetSelection) {
+            const zones = timeZoneData[countrySelect.value] || [];
+            const currentValue = timeZoneSelect.value;
+            timeZoneSelect.replaceChildren();
+
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = zones.length
+                ? "Select a time zone"
+                : "Select a country first";
+            timeZoneSelect.append(placeholder);
+
+            zones.forEach((zone) => {
+                const option = document.createElement("option");
+                option.value = zone.value;
+                option.textContent = zone.label;
+                timeZoneSelect.append(option);
+            });
+
+            const currentZoneIsAvailable = zones.some(
+                (zone) => zone.value === currentValue
+            );
+            timeZoneSelect.value = !resetSelection && currentZoneIsAvailable
+                ? currentValue
+                : (zones[0]?.value || "");
+        }
 
         function updateChildSections() {
             const count = Math.min(5, Math.max(1, Number.parseInt(countSelect.value, 10) || 1));
@@ -121,6 +154,8 @@
             });
         }
 
+        countrySelect.addEventListener("change", () => updateTimeZones(true));
+        updateTimeZones(false);
         countSelect.addEventListener("change", updateChildSections);
         updateChildSections();
     })();

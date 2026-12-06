@@ -1,9 +1,36 @@
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.core.exceptions import ValidationError
 from django.utils import timezone
 
 from .models import Enquiry
+
+
+class StaffUserCreationForm(UserCreationForm):
+    class Meta(UserCreationForm.Meta):
+        model = get_user_model()
+        fields = ("username", "first_name", "last_name", "email")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["first_name"].required = True
+        self.fields["last_name"].required = True
+        self.fields["email"].required = True
+        self.fields["email"].widget = forms.EmailInput(
+            attrs={"autocomplete": "email"}
+        )
+        for field in self.fields.values():
+            field.widget.attrs["class"] = "form-input"
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.is_staff = True
+        user.is_superuser = False
+        user.is_active = True
+        if commit:
+            user.save()
+        return user
 
 
 class StaffAuthenticationForm(AuthenticationForm):

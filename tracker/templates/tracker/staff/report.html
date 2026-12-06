@@ -1,27 +1,175 @@
 {% extends "tracker/staff/base.html" %}
 
-{% block title %}Report{% endblock %}
+{% block title %}Dashboard & Analytics{% endblock %}
+
+{% block extra_styles %}
+{{ block.super }}
+.analytics-page { display: grid; gap: 22px; }
+.analytics-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.analytics-heading h1 { margin: 0; color: var(--gs-navy); font-size: clamp(25px, 3vw, 34px); letter-spacing: -.035em; }
+.analytics-heading p { margin: 7px 0 0; color: var(--gs-muted); }
+.analytics-eyebrow { margin-bottom: 7px; color: var(--gs-primary); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.analytics-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.analytics-kpi, .analytics-panel { min-width: 0; padding: 20px; background: #fff; border: 1px solid var(--gs-border); border-radius: var(--gs-radius); box-shadow: var(--gs-shadow); }
+.analytics-kpi-label { color: var(--gs-muted); font-size: 12px; font-weight: 650; }
+.analytics-kpi-value { margin-top: 10px; color: var(--gs-navy); font-size: 30px; font-weight: 780; letter-spacing: -.04em; }
+.analytics-kpi-note { margin-top: 6px; color: var(--gs-muted); font-size: 12px; }
+.analytics-kpi-note.positive { color: #15803d; }
+.analytics-kpi-note.negative { color: #b42318; }
+.analytics-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); gap: 16px; }
+.analytics-panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.analytics-panel-heading h2 { margin: 0; color: var(--gs-navy); font-size: 16px; }
+.analytics-panel-heading p { margin: 5px 0 0; color: var(--gs-muted); font-size: 12px; }
+.analytics-legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--gs-muted); font-size: 11px; }
+.analytics-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.analytics-legend i { width: 8px; height: 8px; border-radius: 2px; background: var(--gs-primary); }
+.analytics-legend .started-dot { background: #73c6a0; }
+.analytics-chart { display: grid; grid-template-columns: repeat(12, minmax(20px, 1fr)); gap: 8px; align-items: end; min-height: 174px; }
+.analytics-month { display: grid; justify-items: center; gap: 7px; min-width: 0; }
+.analytics-bars { width: 100%; height: 140px; display: flex; align-items: flex-end; justify-content: center; gap: 3px; border-bottom: 1px solid var(--gs-border); }
+.analytics-bars i { width: min(38%, 15px); min-height: 0; border-radius: 4px 4px 0 0; background: var(--gs-primary); }
+.analytics-bars i.started-bar { background: #73c6a0; }
+.analytics-month-label { color: var(--gs-muted); font-size: 10px; white-space: nowrap; }
+.analytics-list { display: grid; gap: 15px; }
+.analytics-list-row { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(70px, 2fr) 34px; align-items: center; gap: 10px; }
+.analytics-list-label { overflow: hidden; color: #445166; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.analytics-progress { height: 8px; overflow: hidden; background: #edf1f7; border-radius: 99px; }
+.analytics-progress i { display: block; height: 100%; border-radius: inherit; background: var(--gs-primary); }
+.analytics-list-value { color: var(--gs-navy); font-size: 12px; font-weight: 750; text-align: right; }
+.analytics-table-panel { padding: 0; overflow: hidden; }
+.analytics-table-heading { padding: 20px 20px 0; }
+.analytics-table-panel .staff-table { min-width: 620px; }
+.analytics-empty { padding: 20px; color: var(--gs-muted); text-align: center; }
+@media (max-width: 900px) { .analytics-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .analytics-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .analytics-heading { align-items: flex-start; flex-direction: column; } .analytics-kpi { padding: 15px; } .analytics-kpi-value { font-size: 25px; } .analytics-chart { gap: 3px; } .analytics-month-label { font-size: 9px; } .analytics-panel { padding: 16px; } }
+{% endblock %}
 
 {% block content %}
-<section class="staff-list-page">
-    <div class="staff-heading-row">
-        <h1 class="staff-list-heading">Enquiry report</h1>
-        <a class="button secondary staff-download-button" href="{% url 'staff:staff_download_everything' %}">Download everything</a>
+<section class="staff-list-page analytics-page">
+    <header class="analytics-heading">
+        <div>
+            <div class="analytics-eyebrow">Business intelligence</div>
+            <h1>Dashboard overview</h1>
+            <p>Enquiry pipeline, conversion and follow-up health at a glance.</p>
+        </div>
+        <a class="button secondary staff-download-button" href="{% url 'staff:staff_download_everything' %}">Export all enquiries</a>
+    </header>
+
+    <div class="analytics-kpis" aria-label="Key business metrics">
+        <article class="analytics-kpi">
+            <div class="analytics-kpi-label">Active enquiries</div>
+            <div class="analytics-kpi-value">{{ active_enquiries }}</div>
+            <div class="analytics-kpi-note">Across the current pipeline</div>
+        </article>
+        <article class="analytics-kpi">
+            <div class="analytics-kpi-label">Received this month</div>
+            <div class="analytics-kpi-value">{{ this_month.received }}</div>
+            {% if received_change_percent != None %}
+                <div class="analytics-kpi-note {% if received_change > 0 %}positive{% elif received_change < 0 %}negative{% endif %}">
+                    {% if received_change > 0 %}+{% endif %}{{ received_change }} vs last month ({{ received_change_percent }}%)
+                </div>
+            {% else %}
+                <div class="analytics-kpi-note">Compared with {{ last_month.received }} last month</div>
+            {% endif %}
+        </article>
+        <article class="analytics-kpi">
+            <div class="analytics-kpi-label">Started this month</div>
+            <div class="analytics-kpi-value">{{ this_month.started }}</div>
+            <div class="analytics-kpi-note">New students from this month's pipeline activity</div>
+        </article>
+        <article class="analytics-kpi">
+            <div class="analytics-kpi-label">Received-to-started rate</div>
+            <div class="analytics-kpi-value">{{ this_month.conversion }}%</div>
+            <div class="analytics-kpi-note">Starts this month ÷ enquiries received this month</div>
+        </article>
     </div>
-    <div class="detail-grid">
-        <section class="content-card">
-            <h2 class="staff-section-title">Received</h2>
-            <p>This month: <strong>{{ this_month.received }}</strong></p>
-            <p>Last month: <strong>{{ last_month.received }}</strong></p>
+
+    <div class="analytics-grid">
+        <section class="analytics-panel" aria-labelledby="trend-title">
+            <div class="analytics-panel-heading">
+                <div>
+                    <h2 id="trend-title">Enquiry momentum</h2>
+                    <p>Monthly enquiries received and students started · last 12 months</p>
+                </div>
+                <div class="analytics-legend" aria-label="Chart legend">
+                    <span><i></i>Received</span>
+                    <span><i class="started-dot"></i>Started</span>
+                </div>
+            </div>
+            <div class="analytics-chart" role="img" aria-label="Monthly received and started enquiries over the last 12 months">
+                {% for row in months %}
+                    <div class="analytics-month" title="{{ row.month|date:'F Y' }}: {{ row.received }} received, {{ row.started }} started">
+                        <div class="analytics-bars">
+                            <i style="height: {{ row.received_bar }}%" aria-hidden="true"></i>
+                            <i class="started-bar" style="height: {{ row.started_bar }}%" aria-hidden="true"></i>
+                        </div>
+                        <span class="analytics-month-label">{{ row.month|date:"M" }}</span>
+                    </div>
+                {% endfor %}
+            </div>
         </section>
-        <section class="content-card">
-            <h2 class="staff-section-title">Started</h2>
-            <p>This month: <strong>{{ this_month.started }}</strong></p>
-            <p>Last month: <strong>{{ last_month.started }}</strong></p>
+
+        <section class="analytics-panel" aria-labelledby="pipeline-title">
+            <div class="analytics-panel-heading">
+                <div>
+                    <h2 id="pipeline-title">Current pipeline</h2>
+                    <p>Active enquiries by current stage</p>
+                </div>
+            </div>
+            <div class="analytics-list">
+                {% for stage in pipeline %}
+                    <div class="analytics-list-row">
+                        <span class="analytics-list-label">{{ stage.label }}</span>
+                        <span class="analytics-progress" role="img" aria-label="{{ stage.percent }}%"><i style="width: {{ stage.percent }}%"></i></span>
+                        <span class="analytics-list-value">{{ stage.count }}</span>
+                    </div>
+                {% endfor %}
+            </div>
         </section>
     </div>
 
-    <section class="staff-table-panel" aria-label="Monthly enquiry report">
+    <div class="analytics-grid">
+        <section class="analytics-panel" aria-labelledby="subjects-title">
+            <div class="analytics-panel-heading">
+                <div>
+                    <h2 id="subjects-title">Subject demand</h2>
+                    <p>Most requested subjects in active enquiries</p>
+                </div>
+            </div>
+            {% if subjects %}
+                <div class="analytics-list">
+                    {% for subject in subjects %}
+                        <div class="analytics-list-row">
+                            <span class="analytics-list-label">{{ subject.name }}</span>
+                            <span class="analytics-progress" role="img" aria-label="{{ subject.bar_width }}%"><i style="width: {{ subject.bar_width }}%"></i></span>
+                            <span class="analytics-list-value">{{ subject.enquiry_count }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="analytics-empty">There is not enough subject data to display yet.</p>
+            {% endif %}
+        </section>
+
+        <section class="analytics-panel" aria-labelledby="followups-title">
+            <div class="analytics-panel-heading">
+                <div>
+                    <h2 id="followups-title">Follow-up attention</h2>
+                    <p>Enquiries due for contact or waiting five or more days</p>
+                </div>
+            </div>
+            <div class="analytics-kpi-value">{{ overdue_followups }}</div>
+            <a class="button secondary" href="{% url 'staff:staff_list' %}?status=followups_due">Review follow-ups</a>
+        </section>
+    </div>
+
+    <section class="staff-table-panel analytics-table-panel" aria-label="Monthly enquiry report">
+        <div class="analytics-table-heading analytics-panel-heading">
+            <div>
+                <h2>Monthly performance</h2>
+                <p>Stage transitions are counted when they happen, including archived enquiries.</p>
+            </div>
+        </div>
         <div class="report-table-scroll">
             <table class="staff-table">
                 <thead>

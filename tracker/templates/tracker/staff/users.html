@@ -1,0 +1,78 @@
+{% extends "tracker/staff/base.html" %}
+
+{% block title %}User management{% endblock %}
+
+{% block extra_styles %}
+{{ block.super }}
+.user-admin-page { display: grid; gap: 20px; }
+.user-admin-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.user-admin-heading h1 { margin: 0; color: var(--gs-navy); font-size: clamp(25px, 3vw, 34px); letter-spacing: -.035em; }
+.user-admin-heading p { margin: 7px 0 0; color: var(--gs-muted); }
+.user-admin-eyebrow { margin-bottom: 7px; color: var(--gs-primary); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.user-admin-note { padding: 14px 16px; color: #445166; background: #eef4ff; border: 1px solid #dce7ff; border-radius: var(--gs-radius); line-height: 1.55; }
+.user-admin-table-wrap { overflow-x: auto; }
+.user-admin-table { width: 100%; border-collapse: collapse; }
+.user-admin-table th, .user-admin-table td { padding: 14px 16px; border-bottom: 1px solid var(--gs-border); text-align: left; }
+.user-admin-table th { color: var(--gs-muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.user-admin-table td { color: #445166; font-size: 13px; }
+.user-admin-table tr:last-child td { border-bottom: 0; }
+.user-admin-name { color: var(--gs-navy); font-weight: 700; }
+.user-admin-role { display: inline-flex; padding: 4px 9px; color: #14532d; background: #e8f7ed; border-radius: 99px; font-size: 11px; font-weight: 700; }
+.user-admin-role.admin { color: #1740c8; background: #eaf0ff; }
+.user-admin-empty { padding: 26px 16px; color: var(--gs-muted); text-align: center; }
+@media (max-width: 600px) { .user-admin-heading { align-items: flex-start; flex-direction: column; } .user-admin-table { min-width: 600px; } }
+{% endblock %}
+
+{% block content %}
+<section class="staff-list-page user-admin-page">
+    <header class="user-admin-heading">
+        <div>
+            <div class="user-admin-eyebrow">Administrator access</div>
+            <h1>User management</h1>
+            <p>Create and review staff accounts for the protected portal.</p>
+        </div>
+        <a class="button" href="{% url 'staff:staff_user_create' %}">Create staff user</a>
+    </header>
+
+    <div class="user-admin-note">
+        New accounts receive staff access to the enquiry portal. Only superusers can access user management, and newly created users cannot administer other accounts.
+    </div>
+
+    <section class="staff-table-panel" aria-label="Staff accounts">
+        <div class="user-admin-table-wrap">
+            <table class="user-admin-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Username</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Access</th>
+                        <th scope="col">Last login</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for managed_user in managed_users %}
+                        <tr>
+                            <td class="user-admin-name">{{ managed_user.get_full_name|default:"—" }}</td>
+                            <td>{{ managed_user.username }}</td>
+                            <td>{{ managed_user.email|default:"—" }}</td>
+                            <td>
+                                {% if managed_user.is_superuser %}
+                                    <span class="user-admin-role admin">Administrator</span>
+                                {% elif managed_user.is_active %}
+                                    <span class="user-admin-role">Staff</span>
+                                {% else %}
+                                    <span class="user-admin-role">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td>{% if managed_user.last_login %}{{ managed_user.last_login|date:"j M Y, H:i" }}{% else %}Never{% endif %}</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td class="user-admin-empty" colspan="5">No staff accounts were found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</section>
+{% endblock %}

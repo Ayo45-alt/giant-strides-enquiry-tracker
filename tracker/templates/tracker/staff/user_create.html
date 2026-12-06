@@ -1,0 +1,52 @@
+{% extends "tracker/staff/base.html" %}
+
+{% block title %}Create staff user{% endblock %}
+
+{% block extra_styles %}
+{{ block.super }}
+.user-create-page { max-width: 760px; margin: 0 auto; }
+.user-create-heading { margin-bottom: 22px; }
+.user-create-heading h1 { margin: 0; color: var(--gs-navy); font-size: clamp(25px, 3vw, 34px); letter-spacing: -.035em; }
+.user-create-heading p { margin: 7px 0 0; color: var(--gs-muted); }
+.user-create-card { padding: clamp(18px, 4vw, 30px); background: #fff; border: 1px solid var(--gs-border); border-radius: var(--gs-radius); box-shadow: var(--gs-shadow); }
+.user-create-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.user-create-fields .field { min-width: 0; }
+.user-create-fields .field-full { grid-column: 1 / -1; }
+.user-create-fields label { display: block; margin-bottom: 6px; color: #445166; font-size: 12px; font-weight: 700; }
+.user-create-fields .helptext { display: block; margin-top: 6px; color: var(--gs-muted); font-size: 11px; line-height: 1.5; }
+.user-create-fields ul { margin: 6px 0 0; padding-left: 18px; color: var(--gs-muted); font-size: 11px; }
+.user-create-errors { margin: 0 0 16px; padding: 12px 14px; color: #9c2525; background: #fff0ef; border-radius: 8px; }
+.user-create-field-error { margin-top: 5px; color: #b42318; font-size: 12px; }
+.user-create-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+@media (max-width: 560px) { .user-create-fields { grid-template-columns: 1fr; } .user-create-fields .field-full { grid-column: auto; } }
+{% endblock %}
+
+{% block content %}
+<section class="staff-list-page user-create-page">
+    <header class="user-create-heading">
+        <h1>Create staff user</h1>
+        <p>Set up a sign-in for a team member. Their account will have staff access, not administrator privileges.</p>
+    </header>
+
+    <form class="user-create-card" method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="user-create-errors" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="user-create-fields">
+            {% for field in form %}
+                <div class="field {% if field.name == 'password1' or field.name == 'password2' %}field-full{% endif %}">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<span class="helptext">{{ field.help_text|safe }}</span>{% endif %}
+                    {% for error in field.errors %}<div class="user-create-field-error">{{ error }}</div>{% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="user-create-actions">
+            <a class="button secondary" href="{% url 'staff:staff_users' %}">Cancel</a>
+            <button class="button" type="submit">Create account</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

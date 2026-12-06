@@ -9,6 +9,7 @@ from .forms import (
     child_formset_data,
     schedule_summary,
 )
+from .country_data import COUNTRY_TIME_ZONE_DATA
 from .models import Enquiry, Family, normalize_phone_number
 
 
@@ -147,6 +148,7 @@ def enquiry_create(request):
             "children": children,
             "selected_count": selected_count,
             "whatsapp_number": WHATSAPP_NUMBER,
+            "country_time_zone_data": COUNTRY_TIME_ZONE_DATA,
         },
     )
 

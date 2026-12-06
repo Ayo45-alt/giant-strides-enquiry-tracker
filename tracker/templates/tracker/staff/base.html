@@ -1206,9 +1206,21 @@
 
                     <svg><use href="#nav-report"></use></svg>
 
-                    <span>Reports & Analytics</span>
+                    <span>Dashboard & Analytics</span>
 
                 </a>
+
+                {% if request.user.is_superuser %}
+                <a class="staff-sidebar-link
+                    {% if request.resolver_match.url_name == 'staff_users' or request.resolver_match.url_name == 'staff_user_create' %}active{% endif %}"
+                   href="{% url 'staff:staff_users' %}">
+
+                    <span class="staff-nav-icon" aria-hidden="true">♙</span>
+
+                    <span>User management</span>
+
+                </a>
+                {% endif %}
 
 
                 <div class="staff-sidebar-divider"></div>
@@ -1452,9 +1464,17 @@
 
                 <a href="{% url 'staff:staff_report' %}">
 
-                    Reports & Analytics
+                    Dashboard & Analytics
 
                 </a>
+
+                {% if request.user.is_superuser %}
+                <a href="{% url 'staff:staff_users' %}">
+
+                    User management
+
+                </a>
+                {% endif %}
 
 
                 <div class="staff-sidebar-divider"></div>

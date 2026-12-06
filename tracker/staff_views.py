@@ -7,10 +7,13 @@ from openpyxl.styles import Alignment, Font
 from openpyxl.utils import get_column_letter
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth import get_user_model
+from django.contrib.auth.decorators import login_required
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import logout
 from django.contrib.auth.views import LoginView
 from django.core.paginator import Paginator
+from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.db.models import Count, F, Q
 from django.db.models.functions import TruncMonth
@@ -31,6 +34,7 @@ from .staff_forms import (
     EnquiryTrackingForm,
     StageTransitionForm,
     StaffAuthenticationForm,
+    StaffUserCreationForm,
 )
 
 
@@ -998,6 +1002,72 @@ def staff_report(request):
     this_month = month_lookup[(current_month.year, current_month.month)]
     last_month_start = _add_months(current_month, -1)
     last_month = month_lookup[(last_month_start.year, last_month_start.month)]
+    active_enquiries = Enquiry.objects.filter(is_archived=False)
+    pipeline_counts = active_enquiries.values("status").annotate(total=Count("pk"))
+    pipeline_lookup = {row["status"]: row["total"] for row in pipeline_counts}
+    pipeline_total = sum(pipeline_lookup.values())
+    pipeline = [
+        {
+            "key": key,
+            "label": label,
+            "count": pipeline_lookup.get(key, 0),
+            "percent": (
+                round(pipeline_lookup.get(key, 0) * 100 / pipeline_total)
+                if pipeline_total
+                else 0
+            ),
+        }
+        for key, label in Enquiry.STATUS
+    ]
+    due_filter = Q(
+        next_followup__lte=today,
+        status__in=("new", "assessment_booked", "assessed"),
+    ) | Q(
+        status="new",
+        status_changed_at__date__lte=today - timedelta(days=5),
+    )
+    overdue_followups = active_enquiries.filter(due_filter).count()
+    subjects = list(
+        Subject.objects.filter(is_active=True)
+        .annotate(
+            enquiry_count=Count(
+                "enquiry",
+                filter=Q(enquiry__is_archived=False),
+                distinct=True,
+            )
+        )
+        .filter(enquiry_count__gt=0)
+        .order_by("-enquiry_count", "name")[:6]
+    )
+    max_subject_count = max(
+        (subject.enquiry_count for subject in subjects),
+        default=0,
+    )
+    for subject in subjects:
+        subject.bar_width = round(subject.enquiry_count * 100 / max_subject_count)
+
+    max_received = max(
+        (max(row["received"], row["started"]) for row in month_rows),
+        default=0,
+    )
+    for row in month_rows:
+        row["received_bar"] = (
+            round(row["received"] * 100 / max_received) if max_received else 0
+        )
+        row["started_bar"] = (
+            round(row["started"] * 100 / max_received) if max_received else 0
+        )
+    this_month["conversion"] = (
+        round(this_month["started"] * 100 / this_month["received"], 1)
+        if this_month["received"]
+        else 0
+    )
+    received_change = this_month["received"] - last_month["received"]
+    received_change_percent = (
+        round(received_change * 100 / last_month["received"], 1)
+        if last_month["received"]
+        else None
+    )
     return render(
         request,
         "tracker/staff/report.html",
@@ -1005,5 +1075,41 @@ def staff_report(request):
             "months": month_rows,
             "this_month": this_month,
             "last_month": last_month,
+            "active_enquiries": pipeline_total,
+            "pipeline": pipeline,
+            "overdue_followups": overdue_followups,
+            "subjects": subjects,
+            "received_change": received_change,
+            "received_change_percent": received_change_percent,
         },
     )
+
+
+@login_required(login_url=settings.LOGIN_URL)
+def staff_users(request):
+    if not request.user.is_superuser:
+        raise PermissionDenied
+    users = get_user_model().objects.filter(is_staff=True).order_by(
+        "-is_superuser",
+        "first_name",
+        "last_name",
+        "username",
+    )
+    return render(request, "tracker/staff/users.html", {"managed_users": users})
+
+
+@login_required(login_url=settings.LOGIN_URL)
+def staff_user_create(request):
+    if not request.user.is_superuser:
+        raise PermissionDenied
+    if request.method == "POST":
+        form = StaffUserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            messages.success(request, f"Staff account created for {user.get_full_name()}.")
+            return redirect("staff:staff_users")
+    elif request.method == "GET":
+        form = StaffUserCreationForm()
+    else:
+        return HttpResponseNotAllowed(["GET", "POST"])
+    return render(request, "tracker/staff/user_create.html", {"form": form})

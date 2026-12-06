@@ -13,7 +13,8 @@ from django.urls import reverse
 from django.utils import timezone
 from openpyxl import load_workbook
 
-from .models import Enquiry, Family, StageChange, Subject
+from .forms import ParentEnquiryForm
+from .models import Enquiry, Family, StageChange, Subject, get_country_code
 
 
 class PublicEnquiryFormTests(TestCase):
@@ -22,7 +23,7 @@ class PublicEnquiryFormTests(TestCase):
             "parent_name": "Taylor Example",
             "parent_phone": "555-0102",
             "parent_email": "taylor@example.com",
-            "location": "Westside",
+            "location": "Nigeria",
             "time_zone": "Africa/Lagos",
             "child_count": str(count),
             "website": "",
@@ -53,7 +54,7 @@ class PublicEnquiryFormTests(TestCase):
         response = self.client.post(reverse("tracker:enquiry_create"), self.submission())
         self.assertEqual(response.status_code, 302)
         enquiry = Enquiry.objects.get()
-        self.assertEqual(enquiry.reference, f"GS-{enquiry.pk:04d}")
+        self.assertTrue(enquiry.reference.startswith("GS-NG-Y1-"))
         self.assertEqual(enquiry.class_schedule, {"mon": "16:00", "wed": "16:00"})
         self.assertEqual(enquiry.time_zone, "Africa/Lagos")
         self.assertEqual(
@@ -93,7 +94,7 @@ class PublicEnquiryFormTests(TestCase):
         self.assertContains(response, "Number of children")
         self.assertContains(response, "Choose 1 if it is just one child.")
         self.assertContains(response, "Country")
-        self.assertContains(response, "Country you live in")
+        self.assertContains(response, "Country")
         self.assertNotContains(response, "Town, city or neighbourhood")
         self.assertContains(response, "Subjects your child needs help with")
         self.assertContains(response, "English")
@@ -106,6 +107,36 @@ class PublicEnquiryFormTests(TestCase):
         self.assertNotContains(response, "Details for Child 2")
         self.assertNotContains(response, "Admin Portal")
         self.assertNotContains(response, "All Enquiries")
+
+    def test_country_selection_uses_iso_codes_and_country_time_zones(self):
+        response = self.client.get(reverse("tracker:enquiry_create"))
+        country_field = response.context["parent_form"].fields["location"]
+        country_options = list(country_field.choices)
+
+        self.assertGreaterEqual(len(country_options), 240)
+        self.assertIn(("Nigeria", "Nigeria"), country_options)
+        self.assertIn(("United States", "United States"), country_options)
+        self.assertContains(response, 'name="location"')
+        self.assertContains(response, "America/New_York")
+        self.assertEqual(get_country_code("Nigeria"), "NG")
+        self.assertEqual(get_country_code("United Kingdom"), "GB")
+        self.assertEqual(get_country_code("United States"), "US")
+
+        united_states_form = ParentEnquiryForm(initial={"location": "United States"})
+        self.assertEqual(
+            united_states_form.fields["time_zone"].choices[1][0],
+            "America/New_York",
+        )
+        self.assertIn(
+            ("America/Los_Angeles", "US / Canada Pacific"),
+            united_states_form.fields["time_zone"].choices,
+        )
+
+        mismatched_form = ParentEnquiryForm(
+            {"location": "Nigeria", "time_zone": "America/New_York"}
+        )
+        self.assertFalse(mismatched_form.is_valid())
+        self.assertIn("time_zone", mismatched_form.errors)
 
     def test_multiple_children_share_a_submission_reference_and_redirect_to_thank_you(self):
         response = self.client.post(
@@ -136,7 +167,7 @@ class PublicEnquiryFormTests(TestCase):
             {enquiry.family.parent_email for enquiry in enquiries},
             {"taylor@example.com"},
         )
-        self.assertEqual({enquiry.family.country for enquiry in enquiries}, {"Westside"})
+        self.assertEqual({enquiry.family.country for enquiry in enquiries}, {"Nigeria"})
         self.assertEqual({enquiry.status for enquiry in enquiries}, {"new"})
         self.assertEqual(
             {tuple(enquiry.subjects.values_list("name", flat=True)) for enquiry in enquiries},
@@ -294,7 +325,7 @@ class PublicEnquiryFormTests(TestCase):
         second_enquiry = Enquiry.objects.get(child_name="Second Child")
         self.assertEqual(second_enquiry.family_id, first_enquiry.family_id)
         self.assertEqual(second_enquiry.family.parent_email, "taylor@example.com")
-        self.assertEqual(second_enquiry.family.country, "Westside")
+        self.assertEqual(second_enquiry.family.country, "Nigeria")
 
     def test_submission_fills_blank_family_email_and_country(self):
         family = Family.objects.create(
@@ -311,7 +342,7 @@ class PublicEnquiryFormTests(TestCase):
         self.assertEqual(response.status_code, 302)
         family.refresh_from_db()
         self.assertEqual(family.parent_email, "taylor@example.com")
-        self.assertEqual(family.country, "Westside")
+        self.assertEqual(family.country, "Nigeria")
         self.assertEqual(Enquiry.objects.get().family_id, family.pk)
 
 
@@ -328,6 +359,11 @@ class StaffAreaTests(TestCase):
             username="parent",
             password="parent-password",
         )
+        cls.admin = user_model.objects.create_superuser(
+            username="admin",
+            password="admin-password",
+            email="admin@example.com",
+        )
         cls.maths = Subject.objects.get(name="Maths")
 
     def create_enquiry(self, child_name, **overrides):
@@ -338,7 +374,7 @@ class StaffAreaTests(TestCase):
             "parent_email": overrides.pop("parent_email", "taylor@example.com"),
             "country": overrides.pop(
                 "country",
-                overrides.pop("location", "Westside"),
+                overrides.pop("location", "Nigeria"),
             ),
         }
         if family is None:
@@ -373,6 +409,56 @@ class StaffAreaTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "This account does not have staff access.")
         self.assertFalse(response.wsgi_request.user.is_authenticated)
+
+    def test_user_management_is_superuser_only(self):
+        users_url = reverse("staff:staff_users")
+        create_url = reverse("staff:staff_user_create")
+
+        self.assertRedirects(
+            self.client.get(users_url),
+            f"{reverse('staff:staff_login')}?next={users_url}",
+        )
+        self.client.force_login(self.staff)
+        self.assertEqual(self.client.get(users_url).status_code, 403)
+        self.assertEqual(self.client.get(create_url).status_code, 403)
+        self.assertNotContains(
+            self.client.get(reverse("staff:staff_report")),
+            "User management",
+        )
+
+        self.client.force_login(self.admin)
+        response = self.client.get(users_url)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Create staff user")
+        self.assertContains(response, "staff")
+        self.assertContains(response, "Administrator")
+
+    def test_superuser_can_create_staff_account_without_admin_privileges(self):
+        self.client.force_login(self.admin)
+        response = self.client.post(
+            reverse("staff:staff_user_create"),
+            {
+                "username": "new-teammate",
+                "first_name": "New",
+                "last_name": "Teammate",
+                "email": "teammate@example.com",
+                "password1": "StrongPass!234",
+                "password2": "StrongPass!234",
+                "is_superuser": "true",
+            },
+        )
+
+        self.assertRedirects(response, reverse("staff:staff_users"))
+        user = get_user_model().objects.get(username="new-teammate")
+        self.assertEqual(user.get_full_name(), "New Teammate")
+        self.assertTrue(user.is_active)
+        self.assertTrue(user.is_staff)
+        self.assertFalse(user.is_superuser)
+        self.assertTrue(user.check_password("StrongPass!234"))
+        self.assertContains(
+            self.client.get(reverse("staff:staff_users")),
+            "teammate@example.com",
+        )
 
     def test_staff_can_sign_in_and_logout_only_with_post(self):
         response = self.client.post(
@@ -1130,6 +1216,42 @@ class StaffAreaTests(TestCase):
             if row["month"] == this_month_start
         )
         self.assertEqual(this_month_row["conversion"], 66.7)
+
+    def test_dashboard_summarizes_active_pipeline_followups_and_subject_demand(self):
+        active = self.create_enquiry(
+            "Dashboard active",
+            country="Nigeria",
+            status="new",
+            next_followup=timezone.localdate() - timedelta(days=1),
+        )
+        archived = self.create_enquiry(
+            "Dashboard archived",
+            country="Nigeria",
+            status="started",
+        )
+        archived.is_archived = True
+        archived.save(update_fields=("is_archived",))
+        popular = Subject.objects.create(name="Dashboard popular")
+        active.subjects.add(popular)
+        self.client.force_login(self.staff)
+
+        response = self.client.get(reverse("staff:staff_report"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["active_enquiries"], 1)
+        self.assertEqual(response.context["overdue_followups"], 1)
+        self.assertEqual(
+            next(
+                stage["count"]
+                for stage in response.context["pipeline"]
+                if stage["key"] == "new"
+            ),
+            1,
+        )
+        self.assertEqual(response.context["subjects"][0].name, "Dashboard popular")
+        self.assertContains(response, "Dashboard overview")
+        self.assertContains(response, "Enquiry momentum")
+        self.assertNotContains(response, "Dashboard archived")
 
     def test_stage_download_applies_filters_and_exports_all_pages(self):
         other_subject = Subject.objects.create(name=f"Other {uuid.uuid4()}")

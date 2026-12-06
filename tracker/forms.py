@@ -4,6 +4,12 @@ from django import forms
 from django.utils import timezone
 from django.forms import formset_factory
 
+from .country_data import (
+    COUNTRY_CHOICES,
+    COUNTRY_TIME_ZONE_CHOICES,
+    COUNTRY_TIME_ZONES,
+    TIME_ZONE_LABELS,
+)
 from .models import Subject
 
 
@@ -16,17 +22,6 @@ DAYS = [
     ("sat", "Sat"),
     ("sun", "Sun"),
 ]
-
-TIME_ZONES = [
-    ("Africa/Lagos", "Nigeria (WAT)"),
-    ("Europe/London", "United Kingdom (GMT/BST)"),
-    ("Europe/Berlin", "Central Europe (CET)"),
-    ("America/New_York", "US / Canada Eastern"),
-    ("America/Los_Angeles", "US / Canada Pacific"),
-    ("Asia/Dubai", "Gulf (GST)"),
-]
-TIME_ZONE_LABELS = dict(TIME_ZONES)
-
 
 def _time_label(value):
     return datetime.combine(datetime.today(), value).strftime("%I:%M %p").lstrip("0")
@@ -58,15 +53,16 @@ class ParentEnquiryForm(forms.Form):
         label="Your email address",
         widget=forms.EmailInput(attrs={"placeholder": "name@example.com"}),
     )
-    location = forms.CharField(
-        max_length=150,
+    location = forms.ChoiceField(
+        choices=(("", "Select your country"),)
+        + tuple((name, name) for _code, name in COUNTRY_CHOICES),
         label="Country",
-        widget=forms.TextInput(attrs={"placeholder": "Country you live in"}),
+        widget=forms.Select(attrs={"autocomplete": "country-name"}),
     )
     time_zone = forms.ChoiceField(
-        choices=TIME_ZONES,
-        initial="Africa/Lagos",
+        choices=(("", "Select a country first"),),
         label="Your time zone (for class times)",
+        help_text="Choose your country to set your local time zone. If your country has multiple zones, you can select the one for your area.",
     )
     child_count = forms.ChoiceField(
         choices=[(str(count), str(count)) for count in range(1, 6)],
@@ -89,6 +85,19 @@ class ParentEnquiryForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        country_name = ""
+        if self.is_bound:
+            country_name = self.data.get(self.add_prefix("location"), "")
+        else:
+            country_name = self.initial.get("location", "")
+        zone_choices = COUNTRY_TIME_ZONE_CHOICES.get(country_name, ())
+        self.fields["time_zone"].choices = (
+            (("", "Select a time zone"),) + zone_choices
+            if zone_choices
+            else (("", "Select a country first"),)
+        )
+        if zone_choices and not self.is_bound and not self.initial.get("time_zone"):
+            self.initial["time_zone"] = COUNTRY_TIME_ZONES[country_name][0]
         for name, field in self.fields.items():
             if name not in {"child_count", "website"}:
                 field.widget.attrs["class"] = "form-input"

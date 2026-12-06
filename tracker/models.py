@@ -4,46 +4,9 @@ from django.conf import settings
 from django.db import IntegrityError, models, transaction
 from django.utils import timezone
 
+from .country_data import COUNTRY_NAME_TO_CODE
 
-COUNTRY_CODES = {
-    "nigeria": "NG",
-    "united kingdom": "UK",
-    "uk": "UK",
-    "great britain": "UK",
-    "united states": "US",
-    "united states of america": "US",
-    "usa": "US",
-    "canada": "CA",
-    "ghana": "GH",
-    "south africa": "ZA",
-    "kenya": "KE",
-    "ireland": "IE",
-    "australia": "AU",
-    "new zealand": "NZ",
-    "india": "IN",
-    "united arab emirates": "AE",
-    "uae": "AE",
-    "france": "FR",
-    "germany": "DE",
-    "italy": "IT",
-    "spain": "ES",
-    "netherlands": "NL",
-    "saudi arabia": "SA",
-    "qatar": "QA",
-    "singapore": "SG",
-    "malaysia": "MY",
-    "china": "CN",
-    "japan": "JP",
-    "cameroon": "CM",
-    "uganda": "UG",
-    "tanzania": "TZ",
-    "zambia": "ZM",
-    "zimbabwe": "ZW",
-    "rwanda": "RW",
-    "ethiopia": "ET",
-    "sierra leone": "SL",
-    "liberia": "LR",
-}
+COUNTRY_CODES = COUNTRY_NAME_TO_CODE
 
 
 def get_country_code(country):
