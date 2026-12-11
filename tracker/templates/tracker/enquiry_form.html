@@ -2,6 +2,34 @@
 
 {% block title %}Enquire About Classes{% endblock %}
 
+{% block extra_styles %}
+    .subject-schedule-group {
+        min-width: 0;
+        margin: 14px 0 0;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+    }
+    .subject-schedule-group[hidden] { display: none; }
+    .subject-schedule-group legend { padding: 0 6px; color: var(--blue); font-weight: 700; }
+    .subject-schedule-days { display: grid; gap: 8px; }
+    .subject-schedule-row {
+        display: grid;
+        grid-template-columns: minmax(110px, .7fr) auto minmax(170px, 1fr);
+        align-items: center;
+        gap: 10px;
+    }
+    .schedule-day-choice { display: flex !important; align-items: center; gap: 8px; margin: 0 !important; }
+    .schedule-time-label { margin: 0 !important; color: var(--muted); font-size: 13px; }
+    .subject-schedule-row .error-list { grid-column: 1 / -1; }
+    @media (max-width: 540px) {
+        .subject-schedule-row { grid-template-columns: minmax(80px, .7fr) minmax(130px, 1fr); gap: 6px; }
+        .schedule-time-label { grid-column: 1; grid-row: 2; }
+        .subject-schedule-row select { grid-column: 2; grid-row: 1 / span 2; }
+    }
+{% endblock %}
+
 {% block content %}
 <section class="content-card form-card">
     <h1 class="page-heading">Enquire About Classes</h1>
@@ -49,43 +77,60 @@
                 <section class="child-panel{% if forloop.counter > selected_count %} is-hidden{% endif %}" data-child-panel data-child-index="{{ forloop.counter0 }}">
                     <h3 class="child-panel-title" data-child-title{% if selected_count == 1 %} hidden{% endif %}>{% if selected_count > 1 %}Details for Child {{ forloop.counter }}{% endif %}</h3>
                     <div class="form-grid">
-                        {% for field in child_form %}
-                            <div class="field{% if field.name == "subjects" or field.name == "class_days" or field.name == "class_time" or field.name == "preferred_assessment_date" %} field-wide{% endif %}">
-                                {% if field.name == "subjects" %}
-                                    <fieldset class="subject-fieldset">
-                                        <legend>{{ field.label }}{% if field.field.required %} <span class="required" aria-label="required">*</span>{% endif %}</legend>
-                                        <div class="subject-options">
-                                            {% for checkbox in field %}
-                                                <label class="subject-option">{{ checkbox.tag }}<span>{{ checkbox.choice_label }}</span></label>
-                                            {% empty %}
-                                                <p class="help-text">No subjects are currently available.</p>
-                                            {% endfor %}
-                                        </div>
-                                    </fieldset>
-                                {% elif field.name == "class_days" %}
-                                    <fieldset class="subject-fieldset">
-                                        <legend>{{ field.label }}</legend>
-                                        {% if field.help_text %}<p class="help-text">{{ field.help_text }}</p>{% endif %}
-                                        <div class="day-options">
-                                            {% for checkbox in field %}
-                                                <label class="subject-option">{{ checkbox.tag }}<span>{{ checkbox.choice_label }}</span></label>
-                                            {% endfor %}
-                                        </div>
-                                    </fieldset>
-                                {% else %}
-                                    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="required" aria-label="required">*</span>{% endif %}</label>
-                                    {% if field.name == "class_time" or field.name == "preferred_assessment_date" %}
-                                        <div class="inline-help">{{ field }}<p class="help-text">{{ field.help_text }}</p></div>
-                                    {% else %}
-                                        {{ field }}
-                                        {% if field.help_text %}<p class="help-text">{{ field.help_text }}</p>{% endif %}
-                                    {% endif %}
-                                {% endif %}
-                                {% if field.errors %}
-                                    <ul class="error-list">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>
-                                {% endif %}
-                            </div>
-                        {% endfor %}
+                        <div class="field">
+                            <label for="{{ child_form.child_name.id_for_label }}">{{ child_form.child_name.label }} <span class="required" aria-label="required">*</span></label>
+                            {{ child_form.child_name }}
+                            {% if child_form.child_name.errors %}<ul class="error-list">{% for error in child_form.child_name.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ child_form.school_year.id_for_label }}">{{ child_form.school_year.label }} <span class="required" aria-label="required">*</span></label>
+                            {{ child_form.school_year }}
+                            {% if child_form.school_year.errors %}<ul class="error-list">{% for error in child_form.school_year.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        </div>
+                        <div class="field field-wide">
+                            <fieldset class="subject-fieldset">
+                                <legend>{{ child_form.subjects.label }} <span class="required" aria-label="required">*</span></legend>
+                                <div class="subject-options">
+                                    {% for checkbox in child_form.subjects %}
+                                        <label class="subject-option">{{ checkbox.tag }}<span>{{ checkbox.choice_label }}</span></label>
+                                    {% empty %}
+                                        <p class="help-text">No subjects are currently available.</p>
+                                    {% endfor %}
+                                </div>
+                            </fieldset>
+                            {% if child_form.subjects.errors %}<ul class="error-list">{% for error in child_form.subjects.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ child_form.preferred_assessment_date.id_for_label }}">{{ child_form.preferred_assessment_date.label }}</label>
+                            {{ child_form.preferred_assessment_date }}
+                            {% if child_form.preferred_assessment_date.help_text %}<p class="help-text">{{ child_form.preferred_assessment_date.help_text }}</p>{% endif %}
+                            {% if child_form.preferred_assessment_date.errors %}<ul class="error-list">{% for error in child_form.preferred_assessment_date.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ child_form.preferred_assessment_time.id_for_label }}">{{ child_form.preferred_assessment_time.label }}</label>
+                            {{ child_form.preferred_assessment_time }}
+                            {% if child_form.preferred_assessment_time.help_text %}<p class="help-text">{{ child_form.preferred_assessment_time.help_text }}</p>{% endif %}
+                            {% if child_form.preferred_assessment_time.errors %}<ul class="error-list">{% for error in child_form.preferred_assessment_time.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        </div>
+                        <div class="field field-wide">
+                            <h4>Preferred weekly schedule for each subject</h4>
+                            <p class="help-text">Select each lesson day and its local start time. Schedules are collected separately for every subject.</p>
+                            {% for group in child_form.subject_schedule_groups %}
+                                <fieldset class="subject-schedule-group" data-subject-schedule-group data-subject-id="{{ group.subject.pk }}" hidden>
+                                    <legend>{{ group.subject.name }}</legend>
+                                    <div class="subject-schedule-days">
+                                        {% for row in group.day_rows %}
+                                            <div class="subject-schedule-row" data-schedule-row>
+                                                <label class="schedule-day-choice">{{ row.checkbox.tag }}<span>{{ row.label }}</span></label>
+                                                <label class="schedule-time-label" for="{{ row.time_field.id_for_label }}">Start time</label>
+                                                {{ row.time_field }}
+                                                {% if row.time_field.errors %}<ul class="error-list">{% for error in row.time_field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                </fieldset>
+                            {% endfor %}
+                        </div>
                     </div>
                 </section>
             {% endfor %}
@@ -111,6 +156,23 @@
         const countSelect = document.getElementById("id_child_count");
         const totalForms = document.querySelector('input[name="children-TOTAL_FORMS"]');
         const panels = document.querySelectorAll("[data-child-panel]");
+
+        function updateSubjectSchedules(panel, panelVisible) {
+            const selectedSubjects = new Set(
+                Array.from(panel.querySelectorAll('input[name$="-subjects"]:checked'))
+                    .map((input) => input.value)
+            );
+
+            panel.querySelectorAll("[data-subject-schedule-group]").forEach((group) => {
+                group.hidden = !selectedSubjects.has(group.dataset.subjectId);
+            });
+
+            panel.querySelectorAll("[data-schedule-row]").forEach((row) => {
+                const dayCheckbox = row.querySelector('input[type="checkbox"]');
+                const timeSelect = row.querySelector("select");
+                timeSelect.disabled = !panelVisible || !dayCheckbox.checked;
+            });
+        }
 
         function updateTimeZones(resetSelection) {
             const zones = timeZoneData[countrySelect.value] || [];
@@ -151,9 +213,23 @@
                 const title = panel.querySelector("[data-child-title]");
                 title.textContent = count === 1 ? "" : `Details for Child ${index + 1}`;
                 title.hidden = count === 1;
+                updateSubjectSchedules(panel, visible);
             });
         }
 
+        panels.forEach((panel) => {
+            panel.addEventListener("change", (event) => {
+                if (
+                    event.target.matches('input[name$="-subjects"]') ||
+                    event.target.matches('.subject-schedule-row input[type="checkbox"]')
+                ) {
+                    updateSubjectSchedules(
+                        panel,
+                        !panel.classList.contains("is-hidden")
+                    );
+                }
+            });
+        });
         countrySelect.addEventListener("change", () => updateTimeZones(true));
         updateTimeZones(false);
         countSelect.addEventListener("change", updateChildSections);

@@ -30,6 +30,11 @@ urlpatterns = [
         views.approve_tutor_view,
         name="approve_tutor",
     ),
+    path(
+        "reject-tutor/<int:application_id>/",
+        views.reject_tutor_view,
+        name="reject_tutor",
+    ),
 
     path(
         "student-reports/",

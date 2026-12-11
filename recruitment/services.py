@@ -258,6 +258,20 @@ def format_schedule_info(class_schedule):
     return 0, "To be confirmed"
 
 
+def _schedule_for_subject(class_schedule, subject):
+    if not isinstance(class_schedule, dict):
+        return {}
+    subject_schedule = class_schedule.get(str(subject.pk))
+    if isinstance(subject_schedule, dict):
+        return subject_schedule
+    if class_schedule and all(
+        day in {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
+        for day in class_schedule
+    ):
+        return class_schedule
+    return {}
+
+
 # =============================================================
 # RECRUITMENT MESSAGE FORMATTING
 # =============================================================
@@ -265,19 +279,51 @@ def format_schedule_info(class_schedule):
 def format_job_ad_message(job_ad, subjects_queryset=None):
     enquiry = job_ad.enquiry
 
-    subjects = (
+    subjects = list(
         subjects_queryset
         if subjects_queryset is not None
         else enquiry.subjects.all()
     )
-
-    subject_names = ", ".join(
-        subject.name for subject in subjects
-    ) or "General"
-
-    days_count, schedule_text = format_schedule_info(
-        enquiry.class_schedule
-    )
+    subject_names = ", ".join(subject.name for subject in subjects) or "General"
+    day_labels = {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun",
+    }
+    subject_details = []
+    hourly_rate = _get_setting("TUTOR_HOURLY_RATE_NGN", 5000)
+    for subject in subjects:
+        schedule = _schedule_for_subject(enquiry.class_schedule, subject)
+        scheduled_days = [
+            (day, schedule[day])
+            for day in day_labels
+            if day in schedule and schedule[day]
+        ]
+        if scheduled_days:
+            schedule_text = ", ".join(
+                f"{day_labels[day]}: {lesson_time}"
+                for day, lesson_time in scheduled_days
+            )
+            monthly_earning = len(scheduled_days) * hourly_rate * 4
+            subject_details.extend(
+                (
+                    f"{subject.name} Lessons: {len(scheduled_days)} day(s) per week",
+                    f"{subject.name} Schedule: {schedule_text}",
+                    f"{subject.name} Earning: ₦{monthly_earning:,} per month",
+                )
+            )
+        else:
+            subject_details.extend(
+                (
+                    f"{subject.name} Lessons: Schedule to be confirmed",
+                    f"{subject.name} Schedule: To be confirmed",
+                    f"{subject.name} Earning: To be confirmed",
+                )
+            )
 
     family = enquiry.family
     country = getattr(family, "country", None) or "International"
@@ -288,10 +334,9 @@ def format_job_ad_message(job_ad, subjects_queryset=None):
         "NEW JOB ALERT\n"
         f"Reference: {job_ad.ref_code}\n\n"
         f"Online Tutor Opportunity - {country}\n"
-        f"Student: {enquiry.child_name}\n"
-        f"Lessons: {days_count} day(s) per week\n"
-        f"Schedule: {schedule_text}\n"
         f"Subjects: {subject_names}\n\n"
+        + "\n".join(subject_details)
+        + "\n\n"
         "Interested tutors can apply using the link below:\n"
         f"{apply_link}"
     )

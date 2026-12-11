@@ -117,6 +117,8 @@ class TutorApplication(models.Model):
     cv = models.FileField(upload_to="tutor_cvs/")
 
     is_approved = models.BooleanField(default=False)
+    is_rejected = models.BooleanField(default=False)
+    rejected_at = models.DateTimeField(null=True, blank=True)
 
     assessment_date = models.DateField(
         null=True,

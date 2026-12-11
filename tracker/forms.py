@@ -23,6 +23,7 @@ DAYS = [
     ("sun", "Sun"),
 ]
 
+
 def _time_label(value):
     return datetime.combine(datetime.today(), value).strftime("%I:%M %p").lstrip("0")
 
@@ -120,18 +121,11 @@ class ChildEnquiryForm(forms.Form):
         help_text="Our team will confirm the exact time with you.",
         widget=forms.DateInput(attrs={"type": "date"}),
     )
-    class_days = forms.MultipleChoiceField(
+    preferred_assessment_time = forms.TimeField(
         required=False,
-        choices=DAYS,
-        label="Preferred class days",
-        help_text="Tick every day that suits you.",
-        widget=forms.CheckboxSelectMultiple,
-    )
-    class_time = forms.ChoiceField(
-        required=False,
-        choices=TIME_CHOICES,
-        label="Preferred time for class",
-        help_text="Each class is 1 hour. This time applies to every day you ticked.",
+        label="Preferred assessment time",
+        help_text="Optional; your local time zone is used.",
+        widget=forms.TimeInput(attrs={"type": "time"}),
     )
     subjects = forms.ModelMultipleChoiceField(
         queryset=Subject.objects.filter(is_active=True),
@@ -146,18 +140,84 @@ class ChildEnquiryForm(forms.Form):
         "school_year",
         "subjects",
         "preferred_assessment_date",
-        "class_days",
-        "class_time",
+        "preferred_assessment_time",
     ]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self._schedule_field_names = set()
+        schedule_configs = []
+        for subject in Subject.objects.filter(is_active=True).order_by(
+            "sort_order",
+            "name",
+        ):
+            day_field_name = f"schedule_{subject.pk}_days"
+            self.fields[day_field_name] = forms.MultipleChoiceField(
+                required=False,
+                choices=DAYS,
+                label=f"{subject.name} days",
+                widget=forms.CheckboxSelectMultiple,
+            )
+            self._schedule_field_names.add(day_field_name)
+            time_fields = []
+            for day_key, day_label in DAYS:
+                time_field_name = f"schedule_{subject.pk}_{day_key}"
+                self.fields[time_field_name] = forms.ChoiceField(
+                    required=False,
+                    choices=TIME_CHOICES,
+                    label=day_label,
+                    widget=forms.Select(attrs={"class": "form-input schedule-time"}),
+                )
+                time_fields.append(
+                    {
+                        "key": day_key,
+                        "label": day_label,
+                        "name": time_field_name,
+                    }
+                )
+                self._schedule_field_names.add(time_field_name)
+            schedule_configs.append(
+                {
+                    "subject": subject,
+                    "days_field_name": day_field_name,
+                    "time_fields": time_fields,
+                }
+            )
+
+        self.subject_schedule_groups = []
+        for config in schedule_configs:
+            day_field = self[config["days_field_name"]]
+            time_fields = [
+                {
+                    **time_field,
+                    "field": self[time_field["name"]],
+                }
+                for time_field in config["time_fields"]
+            ]
+            self.subject_schedule_groups.append(
+                {
+                    "subject": config["subject"],
+                    "days_field": day_field,
+                    "time_fields": time_fields,
+                    "day_rows": [
+                        {
+                            "checkbox": checkbox,
+                            "time_field": time_field["field"],
+                            "key": time_field["key"],
+                            "label": time_field["label"],
+                        }
+                        for checkbox, time_field in zip(day_field, time_fields)
+                    ],
+                }
+            )
+
         for name, field in self.fields.items():
-            if name not in {"subjects", "class_days"}:
+            if name not in {"subjects"} | self._schedule_field_names:
                 field.widget.attrs["class"] = "form-input"
         self.fields["preferred_assessment_date"].widget.attrs["min"] = (
             timezone.localdate().isoformat()
         )
+        self.fields["preferred_assessment_time"].widget.attrs["step"] = "1800"
 
     def clean_preferred_assessment_date(self):
         value = self.cleaned_data.get("preferred_assessment_date")
@@ -167,24 +227,67 @@ class ChildEnquiryForm(forms.Form):
 
     def clean(self):
         cleaned = super().clean()
-        days = cleaned.get("class_days") or []
-        chosen = cleaned.get("class_time")
-        if days and not chosen:
-            self.add_error("class_time", "Pick a start time for your class days.")
+        selected_subjects = cleaned.get("subjects") or []
         schedule = {}
-        if days and chosen:
-            schedule = {key: chosen for key, _label in DAYS if key in days}
+        for subject in selected_subjects:
+            day_field_name = f"schedule_{subject.pk}_days"
+            selected_days = cleaned.get(day_field_name) or []
+            subject_schedule = {}
+            for day_key, _day_label in DAYS:
+                if day_key not in selected_days:
+                    continue
+                time_field_name = f"schedule_{subject.pk}_{day_key}"
+                selected_time = cleaned.get(time_field_name)
+                if not selected_time:
+                    self.add_error(
+                        time_field_name,
+                        "Choose a lesson time for this day.",
+                    )
+                else:
+                    subject_schedule[day_key] = selected_time
+            if subject_schedule:
+                schedule[str(subject.pk)] = subject_schedule
+
+        assessment_date = cleaned.get("preferred_assessment_date")
+        assessment_time = cleaned.get("preferred_assessment_time")
+        if assessment_date and not assessment_time:
+            self.add_error(
+                "preferred_assessment_time",
+                "Choose a preferred assessment time for the selected date.",
+            )
+        elif assessment_time and not assessment_date:
+            self.add_error(
+                "preferred_assessment_date",
+                "Choose a preferred assessment date for the selected time.",
+            )
+
         cleaned["class_schedule"] = schedule
         return cleaned
 
-
-def schedule_summary(schedule, time_zone=""):
+def schedule_summary(schedule, time_zone="", subjects=()):
     if not schedule:
         return ""
     day_labels = dict(DAYS)
-    days = [day_labels[key] for key, _l in DAYS if key in schedule]
-    value = next(iter(schedule.values()))
-    text = f"{', '.join(days)} at {TIME_LABELS.get(value, value)}"
+    if subjects:
+        subject_schedules = []
+        for subject in subjects:
+            days = schedule.get(str(subject.pk), {})
+            if not isinstance(days, dict) or not days:
+                continue
+            day_values = [
+                f"{day_labels[key]} {TIME_LABELS.get(days[key], days[key])}"
+                for key, _label in DAYS
+                if key in days
+            ]
+            if day_values:
+                subject_schedules.append(
+                    f"{subject.name}: {', '.join(day_values)}"
+                )
+        text = "; ".join(subject_schedules)
+    else:
+        days = [day_labels[key] for key, _label in DAYS if key in schedule]
+        value = next(iter(schedule.values()))
+        text = f"{', '.join(days)} at {TIME_LABELS.get(value, value)}"
     zone = TIME_ZONE_LABELS.get(time_zone, time_zone)
     return f"{text} ({zone})" if zone else text
 

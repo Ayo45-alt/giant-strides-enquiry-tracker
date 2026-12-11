@@ -57,6 +57,9 @@ def enquiry_create(request):
                         "preferred_assessment_date": cleaned_data.get(
                             "preferred_assessment_date"
                         ),
+                        "preferred_assessment_time": cleaned_data.get(
+                            "preferred_assessment_time"
+                        ),
                         "class_schedule": cleaned_data.get("class_schedule", {}),
                         "subjects": cleaned_data.get("subjects", []),
                     }
@@ -99,6 +102,9 @@ def enquiry_create(request):
                         child_name=child.get("child_name", ""),
                         school_year=child.get("school_year", ""),
                         preferred_assessment_date=child.get("preferred_assessment_date"),
+                        preferred_assessment_time=child.get(
+                            "preferred_assessment_time"
+                        ),
                         assessment_day=(
                             f"{child['preferred_assessment_date']:%a} "
                             f"{child['preferred_assessment_date'].day} "
@@ -111,6 +117,7 @@ def enquiry_create(request):
                         proposed_classes=schedule_summary(
                             child.get("class_schedule", {}),
                             parent_data.get("time_zone", ""),
+                            child.get("subjects", []),
                         ),
                         submission_ref=submission_ref,
                     )

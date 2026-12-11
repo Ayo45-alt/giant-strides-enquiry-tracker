@@ -221,6 +221,10 @@ Q_CLUSTER = {
     "orm": "default",
 }
 
+TUTOR_HOURLY_RATE_NGN = env_int("TUTOR_HOURLY_RATE_NGN", 5000)
+if TUTOR_HOURLY_RATE_NGN <= 0:
+    raise ValueError("TUTOR_HOURLY_RATE_NGN must be a positive integer.")
+
 
 if Q_CLUSTER["retry"] <= Q_CLUSTER["timeout"]:
     raise ValueError(
@@ -670,10 +674,82 @@ if IS_PRODUCTION:
         )
 
 STORAGES = {
-    "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
-    },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
+
+USE_RAILWAY_BUCKET = env_bool(
+    "USE_RAILWAY_BUCKET",
+    IS_PRODUCTION,
+)
+
+if USE_RAILWAY_BUCKET:
+    bucket_name = (
+        os.getenv("AWS_STORAGE_BUCKET_NAME")
+        or os.getenv("AWS_S3_BUCKET_NAME")
+        or os.getenv("BUCKET", "")
+    ).strip()
+    bucket_endpoint = (
+        os.getenv("AWS_S3_ENDPOINT_URL")
+        or os.getenv("AWS_ENDPOINT_URL")
+        or os.getenv("ENDPOINT", "")
+    ).strip()
+    bucket_access_key = (
+        os.getenv("AWS_ACCESS_KEY_ID")
+        or os.getenv("ACCESS_KEY_ID", "")
+    ).strip()
+    bucket_secret_key = (
+        os.getenv("AWS_SECRET_ACCESS_KEY")
+        or os.getenv("SECRET_ACCESS_KEY", "")
+    ).strip()
+
+    missing_bucket_settings = [
+        name
+        for name, value in (
+            ("bucket name", bucket_name),
+            ("endpoint", bucket_endpoint),
+            ("access key ID", bucket_access_key),
+            ("secret access key", bucket_secret_key),
+        )
+        if not value
+    ]
+
+    if missing_bucket_settings:
+        raise ValueError(
+            "Railway Bucket storage is enabled, but these settings "
+            f"are missing: {', '.join(missing_bucket_settings)}."
+        )
+
+    STORAGES["default"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": bucket_name,
+            "endpoint_url": bucket_endpoint,
+            "region_name": (
+                os.getenv("AWS_S3_REGION_NAME")
+                or os.getenv("AWS_DEFAULT_REGION")
+                or os.getenv("REGION")
+                or "auto"
+            ).strip(),
+            "access_key": bucket_access_key,
+            "secret_key": bucket_secret_key,
+            "addressing_style": (
+                os.getenv("AWS_S3_ADDRESSING_STYLE")
+                or os.getenv("AWS_S3_URL_STYLE")
+                or "virtual"
+            ).strip(),
+            "signature_version": "s3v4",
+            "default_acl": None,
+            "querystring_auth": True,
+            "querystring_expire": env_int(
+                "AWS_QUERYSTRING_EXPIRE",
+                300,
+            ),
+            "file_overwrite": False,
+        },
+    }
+else:
+    STORAGES["default"] = {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    }

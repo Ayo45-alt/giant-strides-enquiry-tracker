@@ -18,9 +18,9 @@
 <body>
   <div class="form-box">
     <img src="{% static 'tracker/logo.png' %}" alt="Giant Strides" style="height:44px; margin-bottom:1rem;">
-    <h2 style="margin:0 0 0.25rem 0;">Tutor Position Application</h2>
+    <h2 style="margin:0 0 0.25rem 0;">Online Tutor Opportunity</h2>
     <p style="color:#64748b; font-size:0.9rem; margin-top:0;">
-      Job Ref: <strong>{{ job_ad.ref_code }}</strong> • Student: <strong>{{ job_ad.enquiry.child_name }}</strong> ({{ job_ad.enquiry.family.country|default:"Online" }})
+      Job Ref: <strong>{{ job_ad.ref_code }}</strong> • {{ job_ad.enquiry.family.country|default:"Online" }}
     </p>
 
     {% if available_subjects %}

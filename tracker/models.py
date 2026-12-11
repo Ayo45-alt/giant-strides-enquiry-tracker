@@ -178,6 +178,7 @@ class Enquiry(models.Model):
     proposed_classes = models.CharField(max_length=200, blank=True)
     reference = models.CharField(max_length=20, blank=True, db_index=True)
     preferred_assessment_date = models.DateField(null=True, blank=True)
+    preferred_assessment_time = models.TimeField(null=True, blank=True)
     class_schedule = models.JSONField(default=dict, blank=True)
     time_zone = models.CharField(max_length=50, blank=True)
     status = models.CharField(max_length=20, choices=STATUS, default="new")

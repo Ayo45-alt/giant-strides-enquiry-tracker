@@ -1,6 +1,8 @@
 
 # recruitment/views.py
 
+import logging
+
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.views.decorators.http import require_POST
@@ -10,6 +12,7 @@ from django.core.mail import EmailMessage
 from django.http import HttpResponse
 from django.db import IntegrityError, transaction
 from django.conf import settings
+from django.utils import timezone
 from django.utils.dateparse import parse_date, parse_time
 
 from tracker.models import Enquiry
@@ -20,13 +23,15 @@ from tracker.google_meet_service import (
 
 from .models import JobAd, TutorApplication, AssessmentReport
 from .utils import decode_apply_token, decode_report_token
-from .services import send_approval_notifications
+from .services import send_approval_notifications, send_tutors_email
 from .doc_generator import (
     generate_student_report_docx,
     generate_student_report_pdf,
     build_report_filename,
     get_report_date,
 )
+
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------
 # 1. DASHBOARD: SUCCESSFULLY SENT ADS
@@ -118,12 +123,22 @@ def approve_tutor_view(request, application_id):
         job_ad__status="sent",
     )
 
-    assessment_date = parse_date(
-        request.POST.get("assessment_date", "")
-    )
+    if application.is_rejected:
+        messages.error(request, "A rejected tutor application cannot be approved.")
+        return redirect("recruitment:ads_responded")
 
-    assessment_time = parse_time(
-        request.POST.get("assessment_time", "")
+    enquiry = application.job_ad.enquiry
+    date_value = request.POST.get("assessment_date", "")
+    time_value = request.POST.get("assessment_time", "")
+    assessment_date = (
+        parse_date(date_value)
+        if date_value
+        else enquiry.preferred_assessment_date
+    )
+    assessment_time = (
+        parse_time(time_value)
+        if time_value
+        else enquiry.preferred_assessment_time
     )
 
     if not assessment_date or not assessment_time:
@@ -139,8 +154,6 @@ def approve_tutor_view(request, application_id):
             "This tutor has already been approved.",
         )
         return redirect("recruitment:ads_responded")
-
-    enquiry = application.job_ad.enquiry
 
     # Generate or retrieve the student's permanent Google Meet link.
     # This happens before approval so a Meet failure cannot result
@@ -254,6 +267,69 @@ def approve_tutor_view(request, application_id):
         )
 
     return redirect("recruitment:ads_responded")
+
+
+@login_required
+@require_POST
+def reject_tutor_view(request, application_id):
+    with transaction.atomic():
+        application = get_object_or_404(
+            TutorApplication.objects.select_for_update(),
+            id=application_id,
+        )
+        if application.is_approved:
+            messages.error(request, "An approved tutor application cannot be rejected.")
+            return redirect("recruitment:ads_responded")
+        if application.is_rejected:
+            messages.info(request, "This tutor has already been rejected.")
+            return redirect("recruitment:ads_responded")
+
+        application.is_rejected = True
+        application.rejected_at = timezone.now()
+        application.save(update_fields=("is_rejected", "rejected_at"))
+
+    result = send_tutors_email(
+        subject="Update on your Giant Strides tutor application",
+        message=(
+            f"Dear {application.full_name},\n\n"
+            "Thank you for applying to work with Giant Strides Online School "
+            f"for {application.subject.name}.\n\n"
+            "Unfortunately, due to the high volume of applications, you have "
+            "not been selected for this opportunity. We appreciate the time "
+            "you took to apply and wish you every success in your future "
+            "teaching opportunities.\n\n"
+            "Kind regards,\n"
+            "Recruitment Team\n"
+            "Giant Strides Online School"
+        ),
+        recipient=application.email,
+    )
+    if not result.get("success", False):
+        cleared = TutorApplication.objects.filter(
+            pk=application.pk,
+            is_rejected=True,
+            is_approved=False,
+        ).update(is_rejected=False, rejected_at=None)
+        logger.error(
+            "Rejection email failed for tutor application %s; "
+            "rejection state restored: %s. Result: %s",
+            application.pk,
+            bool(cleared),
+            result,
+        )
+        messages.error(
+            request,
+            "The rejection email could not be sent; this application remains available. "
+            "Check the email configuration and try again.",
+        )
+        return redirect("recruitment:ads_responded")
+
+    messages.success(
+        request,
+        f"Rejection email sent to {application.email}.",
+    )
+    return redirect("recruitment:ads_responded")
+
 
 # ---------------------------------------------------------
 # 5. PUBLIC: TUTOR APPLICATION FORM

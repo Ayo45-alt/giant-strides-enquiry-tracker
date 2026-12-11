@@ -141,31 +141,46 @@
                   </div>
                 </div>
 
-              {% elif app.subject not in unassigned %}
-
-                <span style="color:#64748b; font-size:0.82rem;">
-                  🔒 Position Filled
+              {% elif app.is_rejected %}
+                <span class="gs-tag" style="background:#fee2e2; color:#991b1b;">
+                  Not selected
                 </span>
-
-              {% elif ad.status != "sent" %}
-
-                <span style="color:#92400e; font-size:0.82rem;">
-                  ⚠️ Advertisement Not Active
-                </span>
-
               {% else %}
-
-                <button
-                  type="button"
-                  class="gs-btn gs-btn-success"
-                  data-approve-url="{% url 'recruitment:approve_tutor' app.id %}"
-                  data-tutor="{{ app.full_name|escape }}"
-                  data-subject="{{ app.subject.name|escape }}"
-                  data-child="{{ ad.enquiry.child_name|escape }}"
-                  onclick="openApproveModal(this)"
-                >
-                  Approve & Schedule
-                </button>
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                  {% if app.subject not in unassigned %}
+                    <span style="align-self:center; color:#64748b; font-size:0.82rem;">
+                      🔒 Position Filled
+                    </span>
+                  {% elif ad.status != "sent" %}
+                    <span style="align-self:center; color:#92400e; font-size:0.82rem;">
+                      ⚠️ Advertisement Not Active
+                    </span>
+                  {% else %}
+                    <button
+                      type="button"
+                      class="gs-btn gs-btn-success"
+                      data-approve-url="{% url 'recruitment:approve_tutor' app.id %}"
+                      data-tutor="{{ app.full_name|escape }}"
+                      data-subject="{{ app.subject.name|escape }}"
+                      data-child="{{ ad.enquiry.child_name|escape }}"
+                      data-assessment-date="{{ ad.enquiry.preferred_assessment_date|date:'Y-m-d' }}"
+                      data-assessment-time="{{ ad.enquiry.preferred_assessment_time|time:'H:i' }}"
+                      onclick="openApproveModal(this)"
+                    >
+                      Approve & Schedule
+                    </button>
+                  {% endif %}
+                  <form method="post"
+                        action="{% url 'recruitment:reject_tutor' app.id %}"
+                        onsubmit="return confirm('Reject this application and email the tutor?');">
+                    {% csrf_token %}
+                    <button type="submit"
+                            class="gs-btn gs-btn-outline"
+                            style="color:#b91c1c; border-color:#fecaca;">
+                      Reject Tutor
+                    </button>
+                  </form>
+                </div>
 
               {% endif %}
             </td>
@@ -346,6 +361,10 @@ function openApproveModal(button) {
   const childName = button.dataset.child;
   const approveUrl = button.dataset.approveUrl;
 
+  document.getElementById("assessmentDate").value =
+    button.dataset.assessmentDate || "";
+  document.getElementById("assessmentTime").value =
+    button.dataset.assessmentTime || "";
   document.getElementById("modalSummary").textContent =
     `You are approving ${tutorName} for ${subjectName} with ${childName}. ` +
     "The student's permanent Google Meet link will be generated or reused automatically, " +

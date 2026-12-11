@@ -40,11 +40,16 @@ class PublicEnquiryFormTests(TestCase):
                     f"children-{index}-preferred_assessment_date": (
                         timezone.localdate() + timedelta(days=3)
                     ).isoformat(),
-                    f"children-{index}-class_days": ["mon", "wed"],
-                    f"children-{index}-class_time": "16:00",
+                    f"children-{index}-preferred_assessment_time": "16:00",
                     f"children-{index}-subjects": [
                         str(Subject.objects.get(name="Maths").pk)
                     ],
+                    f"children-{index}-schedule_{Subject.objects.get(name='Maths').pk}_days": [
+                        "mon",
+                        "wed",
+                    ],
+                    f"children-{index}-schedule_{Subject.objects.get(name='Maths').pk}_mon": "16:00",
+                    f"children-{index}-schedule_{Subject.objects.get(name='Maths').pk}_wed": "16:00",
                 }
             )
         data.update(overrides)
@@ -55,20 +60,64 @@ class PublicEnquiryFormTests(TestCase):
         self.assertEqual(response.status_code, 302)
         enquiry = Enquiry.objects.get()
         self.assertTrue(enquiry.reference.startswith("GS-NG-Y1-"))
-        self.assertEqual(enquiry.class_schedule, {"mon": "16:00", "wed": "16:00"})
+        self.assertEqual(
+            enquiry.class_schedule,
+            {
+                str(Subject.objects.get(name="Maths").pk): {
+                    "mon": "16:00",
+                    "wed": "16:00",
+                }
+            },
+        )
         self.assertEqual(enquiry.time_zone, "Africa/Lagos")
         self.assertEqual(
-            enquiry.proposed_classes, "Mon, Wed at 4:00 PM (Nigeria (WAT))"
+            enquiry.proposed_classes,
+            "Maths: Mon 4:00 PM, Wed 4:00 PM (Nigeria (WAT))",
         )
         self.assertEqual(
             enquiry.preferred_assessment_date, timezone.localdate() + timedelta(days=3)
         )
+        self.assertEqual(enquiry.preferred_assessment_time, time(16, 0))
+
+    def test_weekly_schedule_is_saved_separately_for_each_subject(self):
+        english = Subject.objects.get(name="English")
+        maths = Subject.objects.get(name="Maths")
+        data = self.submission(
+            **{
+                "children-0-subjects": [str(english.pk), str(maths.pk)],
+                f"children-0-schedule_{english.pk}_days": ["sat", "tue"],
+                f"children-0-schedule_{english.pk}_sat": "16:00",
+                f"children-0-schedule_{english.pk}_tue": "16:00",
+                f"children-0-schedule_{maths.pk}_days": ["mon"],
+                f"children-0-schedule_{maths.pk}_mon": "17:00",
+            }
+        )
+
+        response = self.client.post(reverse("tracker:enquiry_create"), data)
+
+        self.assertRedirects(response, reverse("tracker:thank_you"))
+        enquiry = Enquiry.objects.get()
+        self.assertEqual(
+            enquiry.class_schedule,
+            {
+                str(english.pk): {"sat": "16:00", "tue": "16:00"},
+                str(maths.pk): {"mon": "17:00"},
+            },
+        )
+        self.assertEqual(
+            enquiry.proposed_classes,
+            "English: Tue 4:00 PM, Sat 4:00 PM; Maths: Mon 5:00 PM "
+            "(Nigeria (WAT))",
+        )
 
     def test_ticked_day_needs_a_time(self):
-        data = self.submission(**{"children-0-class_time": ""})
+        subject_id = Subject.objects.get(name="Maths").pk
+        data = self.submission()
+        data[f"children-0-schedule_{subject_id}_days"] = ["mon"]
+        data.pop(f"children-0-schedule_{subject_id}_mon")
         response = self.client.post(reverse("tracker:enquiry_create"), data)
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Pick a start time for your class days.")
+        self.assertContains(response, "Choose a lesson time for this day.")
         self.assertEqual(Enquiry.objects.count(), 0)
 
     def test_past_assessment_date_is_rejected(self):
@@ -79,7 +128,14 @@ class PublicEnquiryFormTests(TestCase):
         self.assertEqual(Enquiry.objects.count(), 0)
 
     def test_schedule_is_optional(self):
-        data = self.submission(**{"children-0-class_days": [], "children-0-preferred_assessment_date": ""})
+        subject_id = Subject.objects.get(name="Maths").pk
+        data = self.submission(
+            **{
+                "children-0-preferred_assessment_date": "",
+                "children-0-preferred_assessment_time": "",
+                f"children-0-schedule_{subject_id}_days": [],
+            }
+        )
         response = self.client.post(reverse("tracker:enquiry_create"), data)
         self.assertEqual(response.status_code, 302)
         self.assertEqual(Enquiry.objects.get().class_schedule, {})
